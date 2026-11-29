@@ -5,7 +5,7 @@
 
 export default function App() {
   return (
-    <main className="w-screen h-screen overflow-hidden bg-[#F3F8F5]">
+    <main className="w-screen h-screen overflow-hidden bg-[#F0F6FC]">
       <iframe
         src="/LKPD_Bangun_Ruang_SMPN4_Jember.html"
         title="Solusi Math SNIPER: Lab Maya Bangun Ruang SMPN 4 Jember"

@@ -12,18 +12,18 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
   <style>
     :root {
-      --bg-canvas: #F3F8F5;
+      --bg-canvas: #F0F6FC;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #E6F1EB;
-      --bg-muted: #F0F5F2;
-      --text-primary: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #526375;
-      --border-hairline: #D4E4DA;
-      --border-strong: #94B8A5;
-      --accent-emerald: #047857;
-      --accent-emerald-hover: #065F46;
-      --accent-emerald-soft: #ECFDF5;
+      --bg-subtle: #E3EEF9;
+      --bg-muted: #EFF5FC;
+      --text-primary: #0B192C;
+      --text-secondary: #2B415C;
+      --text-muted: #526B87;
+      --border-hairline: #CBDDF0;
+      --border-strong: #8EB2D6;
+      --accent-emerald: #1D4ED8;
+      --accent-emerald-hover: #1E40AF;
+      --accent-emerald-soft: #DBEAFE;
       --accent-cerulean: #0284C7;
       --accent-cerulean-soft: #E0F2FE;
       --accent-amber: #B45309;
@@ -33,7 +33,7 @@
       --radius-lg: 16px;
       --radius-md: 10px;
       --radius-sm: 6px;
-      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-card: 0 2px 12px rgba(29, 78, 216, 0.06);
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --fs-scale: 1;
@@ -55,8 +55,11 @@
       color: var(--text-primary);
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08) 0%, transparent 32%),
-        radial-gradient(circle at 90% 14%, rgba(2, 132, 199, 0.07) 0%, transparent 28%);
+        linear-gradient(to right, rgba(29, 78, 216, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 216, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.09) 0%, transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(2, 132, 199, 0.08) 0%, transparent 32%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -235,8 +238,8 @@
 
     .step-btn.done:not(.active) {
       background: var(--accent-emerald-soft);
-      border-color: #A7F3D0;
-      color: #065F46;
+      border-color: #93C5FD;
+      color: #1E40AF;
     }
 
     .step-btn:disabled {
@@ -499,7 +502,7 @@
 
     .canvas-stage {
       width: 100%;
-      background: linear-gradient(180deg, #F8FCFA 0%, #EBF5EF 100%);
+      background: linear-gradient(180deg, #F5F9FF 0%, #E4EFFB 100%);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
       position: relative;
@@ -643,8 +646,8 @@
 
     .alert-ok {
       background: var(--accent-emerald-soft);
-      border-color: #A7F3D0;
-      color: #065F46;
+      border-color: #93C5FD;
+      color: #1E3A8A;
     }
 
     .alert-err {
@@ -692,7 +695,7 @@
     .opt-btn.correct {
       background: var(--accent-emerald-soft);
       border-color: var(--accent-emerald);
-      color: #065F46;
+      color: #1E3A8A;
     }
 
     .opt-btn.wrong {
@@ -732,7 +735,7 @@
 
     .badge-card.earned {
       background: var(--accent-emerald-soft);
-      border-color: #6EE7B7;
+      border-color: #93C5FD;
     }
 
     /* Modal Konfirmasi & Bantuan */
@@ -816,13 +819,14 @@
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
           <defs>
             <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#047857" />
+              <stop offset="0%" stop-color="#1D4ED8" />
               <stop offset="100%" stop-color="#0284C7" />
             </linearGradient>
           </defs>
           <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="url(#logoGrad)" />
           <ellipse cx="16" cy="11" rx="8" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
           <path d="M8 11 v10 c0 1.8 3.6 3.2 8 3.2 s8-1.4 8-3.2 v-10" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <line x1="16" y1="11" x2="24" y2="11" stroke="#BAE6FD" stroke-width="1.5" />
         </svg>
         <span>Solusi Math SNIPER</span>
       </div>
@@ -1350,7 +1354,7 @@
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ["#047857", "#0284C7", "#D97706", "#10B981", "#38BDF8"];
+      const colors = ["#1D4ED8", "#0284C7", "#3B82F6", "#0EA5E9", "#D97706"];
       const particles = Array.from({ length: 55 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 120,
@@ -1390,13 +1394,14 @@
     function mascotSVG() {
       return `
         <svg class="mascot-avatar" viewBox="0 0 64 64" role="img" aria-label="Maskot BioBot Geo">
-          <circle cx="32" cy="32" r="30" fill="#D1FAE5" stroke="#047857" stroke-width="2" />
-          <path d="M32 6 C35 12, 40 12, 42 8 C40 15, 34 16, 32 14 Z" fill="#10B981" />
-          <rect x="16" y="18" width="32" height="26" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2" />
-          <circle cx="25" cy="30" r="3.5" fill="#0284C7" />
-          <circle cx="39" cy="30" r="3.5" fill="#0284C7" />
-          <path d="M25 37 Q32 42 39 37" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" />
-          <rect x="24" y="46" width="16" height="8" rx="3" fill="#0284C7" />
+          <circle cx="32" cy="32" r="30" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+          <polygon points="32,5 39,14 25,14" fill="#0284C7" />
+          <rect x="16" y="18" width="32" height="26" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2" />
+          <circle cx="25" cy="29" r="3.5" fill="#1D4ED8" />
+          <circle cx="39" cy="29" r="3.5" fill="#1D4ED8" />
+          <path d="M25 37 Q32 42 39 37" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" />
+          <rect x="22" y="46" width="20" height="11" rx="4" fill="#1D4ED8" />
+          <text x="32" y="54.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">π · 3D</text>
         </svg>
       `;
     }
@@ -1405,14 +1410,14 @@
       const svgs = {
         kubus: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Kubus">
-            <polygon points="65,45 145,45 145,125 65,125" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
-            <polygon points="65,45 100,22 180,22 145,45" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
-            <polygon points="145,45 180,22 180,102 145,125" fill="#6EE7B7" stroke="#047857" stroke-width="2"/>
-            <line x1="100" y1="22" x2="100" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <line x1="65" y1="125" x2="100" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <line x1="100" y1="102" x2="180" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <text x="102" y="143" font-size="13" font-weight="700" fill="#0F172A">s</text>
-            <text x="187" y="68" font-size="13" font-weight="700" fill="#0F172A">s</text>
+            <polygon points="65,45 145,45 145,125 65,125" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+            <polygon points="65,45 100,22 180,22 145,45" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>
+            <polygon points="145,45 180,22 180,102 145,125" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2"/>
+            <line x1="100" y1="22" x2="100" y2="102" stroke="#1D4ED8" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="100" y2="102" stroke="#1D4ED8" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="100" y1="102" x2="180" y2="102" stroke="#1D4ED8" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="102" y="143" font-size="13" font-weight="700" fill="#0B192C">s</text>
+            <text x="187" y="68" font-size="13" font-weight="700" fill="#0B192C">s</text>
           </svg>`,
         balok: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Balok">
@@ -1422,70 +1427,70 @@
             <line x1="82" y1="28" x2="82" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
             <line x1="45" y1="125" x2="82" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
             <line x1="82" y1="98" x2="192" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <text x="95" y="142" font-size="13" font-weight="700" fill="#0F172A">p</text>
-            <text x="176" y="118" font-size="13" font-weight="700" fill="#0F172A">l</text>
-            <text x="198" y="68" font-size="13" font-weight="700" fill="#0F172A">t</text>
+            <text x="95" y="142" font-size="13" font-weight="700" fill="#0B192C">p</text>
+            <text x="176" y="118" font-size="13" font-weight="700" fill="#0B192C">l</text>
+            <text x="198" y="68" font-size="13" font-weight="700" fill="#0B192C">t</text>
           </svg>`,
         prisma: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Prisma Segitiga">
-            <polygon points="65,130 145,130 65,85" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
-            <polygon points="105,35 185,35 105,80" fill="#A7F3D0" stroke="#047857" stroke-width="2" opacity="0.8"/>
-            <polygon points="65,130 145,130 185,95 105,95" fill="#6EE7B7" opacity="0.45"/>
-            <line x1="65" y1="85" x2="105" y2="35" stroke="#047857" stroke-width="2"/>
-            <line x1="145" y1="130" x2="185" y2="80" stroke="#047857" stroke-width="2"/>
-            <line x1="65" y1="130" x2="105" y2="80" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <polygon points="105,80 185,80 105,35" fill="none" stroke="#047857" stroke-width="2"/>
-            <text x="100" y="146" font-size="13" font-weight="700" fill="#0F172A">a (alas Δ)</text>
-            <text x="42" y="112" font-size="13" font-weight="700" fill="#0F172A">b</text>
-            <text x="174" y="112" font-size="13" font-weight="700" fill="#047857">t prisma</text>
+            <polygon points="65,130 145,130 65,85" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+            <polygon points="105,35 185,35 105,80" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2" opacity="0.8"/>
+            <polygon points="65,130 145,130 185,95 105,95" fill="#93C5FD" opacity="0.45"/>
+            <line x1="65" y1="85" x2="105" y2="35" stroke="#1D4ED8" stroke-width="2"/>
+            <line x1="145" y1="130" x2="185" y2="80" stroke="#1D4ED8" stroke-width="2"/>
+            <line x1="65" y1="130" x2="105" y2="80" stroke="#1D4ED8" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <polygon points="105,80 185,80 105,35" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+            <text x="100" y="146" font-size="13" font-weight="700" fill="#0B192C">a (alas Δ)</text>
+            <text x="42" y="112" font-size="13" font-weight="700" fill="#0B192C">b</text>
+            <text x="174" y="112" font-size="13" font-weight="700" fill="#1D4ED8">t prisma</text>
           </svg>`,
         limas: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Limas Segiempat">
-            <polygon points="55,132 155,132 185,102 85,102" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
-            <line x1="120" y1="26" x2="55" y2="132" stroke="#B45309" stroke-width="2"/>
-            <line x1="120" y1="26" x2="155" y2="132" stroke="#B45309" stroke-width="2"/>
-            <line x1="120" y1="26" x2="185" y2="102" stroke="#B45309" stroke-width="2"/>
-            <line x1="120" y1="26" x2="85" y2="102" stroke="#B45309" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <line x1="120" y1="26" x2="120" y2="117" stroke="#0284C7" stroke-width="2.2"/>
-            <line x1="120" y1="26" x2="170" y2="117" stroke="#DC2626" stroke-dasharray="4 2" stroke-width="2"/>
+            <polygon points="55,132 155,132 185,102 85,102" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+            <line x1="120" y1="26" x2="55" y2="132" stroke="#1E40AF" stroke-width="2"/>
+            <line x1="120" y1="26" x2="155" y2="132" stroke="#1E40AF" stroke-width="2"/>
+            <line x1="120" y1="26" x2="185" y2="102" stroke="#1E40AF" stroke-width="2"/>
+            <line x1="120" y1="26" x2="85" y2="102" stroke="#1E40AF" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="120" y1="26" x2="120" y2="117" stroke="#0284C7" stroke-width="2.4"/>
+            <line x1="120" y1="26" x2="170" y2="117" stroke="#B45309" stroke-dasharray="4 2" stroke-width="2.2"/>
             <text x="124" y="80" font-size="12" font-weight="700" fill="#0284C7">t</text>
-            <text x="155" y="75" font-size="12" font-weight="700" fill="#DC2626">t_s</text>
-            <text x="102" y="148" font-size="12" font-weight="700" fill="#0F172A">s</text>
+            <text x="155" y="75" font-size="12" font-weight="700" fill="#B45309">t_s</text>
+            <text x="102" y="148" font-size="12" font-weight="700" fill="#0B192C">s</text>
           </svg>`,
         tabung: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Tabung">
-            <path d="M70,45 L70,125 A50,16 0 0,0 170,125 L170,45 Z" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
-            <ellipse cx="120" cy="45" rx="50" ry="16" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
-            <ellipse cx="120" cy="125" rx="50" ry="16" fill="none" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <path d="M70,45 L70,125 A50,16 0 0,0 170,125 L170,45 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+            <ellipse cx="120" cy="45" rx="50" ry="16" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="2"/>
+            <ellipse cx="120" cy="125" rx="50" ry="16" fill="none" stroke="#1D4ED8" stroke-dasharray="4 3" stroke-width="1.5"/>
             <line x1="120" y1="45" x2="170" y2="45" stroke="#0284C7" stroke-width="2.2"/>
             <circle cx="120" cy="45" r="3" fill="#0284C7"/>
             <text x="142" y="40" font-size="13" font-weight="700" fill="#0284C7">r</text>
-            <text x="178" y="90" font-size="13" font-weight="700" fill="#0F172A">t</text>
+            <text x="178" y="90" font-size="13" font-weight="700" fill="#0B192C">t</text>
           </svg>`,
         kerucut: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Kerucut">
             <path d="M120,24 L66,128 A54,16 0 0,0 174,128 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
             <ellipse cx="120" cy="128" rx="54" ry="16" fill="#BAE6FD" opacity="0.55" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.6"/>
-            <line x1="120" y1="24" x2="120" y2="128" stroke="#047857" stroke-width="2.2"/>
-            <line x1="120" y1="128" x2="174" y2="128" stroke="#0F172A" stroke-width="2"/>
-            <text x="125" y="82" font-size="13" font-weight="700" fill="#047857">t</text>
-            <text x="144" y="123" font-size="13" font-weight="700" fill="#0F172A">r</text>
+            <line x1="120" y1="24" x2="120" y2="128" stroke="#1D4ED8" stroke-width="2.2"/>
+            <line x1="120" y1="128" x2="174" y2="128" stroke="#0B192C" stroke-width="2"/>
+            <text x="125" y="82" font-size="13" font-weight="700" fill="#1D4ED8">t</text>
+            <text x="144" y="123" font-size="13" font-weight="700" fill="#0B192C">r</text>
             <text x="155" y="75" font-size="13" font-weight="700" fill="#B45309">s (pelukis)</text>
           </svg>`,
         bola: `
           <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Bola">
             <defs>
               <radialGradient id="ballGrad" cx="35%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#ECFDF5"/>
-                <stop offset="65%" stop-color="#6EE7B7"/>
-                <stop offset="100%" stop-color="#047857"/>
+                <stop offset="0%" stop-color="#EFF6FF"/>
+                <stop offset="65%" stop-color="#93C5FD"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
               </radialGradient>
             </defs>
-            <circle cx="120" cy="85" r="56" fill="url(#ballGrad)" stroke="#047857" stroke-width="2"/>
-            <ellipse cx="120" cy="85" rx="56" ry="17" fill="none" stroke="#065F46" stroke-dasharray="4 3" stroke-width="1.8"/>
-            <line x1="120" y1="85" x2="176" y2="85" stroke="#0F172A" stroke-width="2.2"/>
-            <circle cx="120" cy="85" r="3.5" fill="#0F172A"/>
-            <text x="146" y="79" font-size="13" font-weight="700" fill="#0F172A">r</text>
+            <circle cx="120" cy="85" r="56" fill="url(#ballGrad)" stroke="#1D4ED8" stroke-width="2"/>
+            <ellipse cx="120" cy="85" rx="56" ry="17" fill="none" stroke="#1E40AF" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <line x1="120" y1="85" x2="176" y2="85" stroke="#0B192C" stroke-width="2.2"/>
+            <circle cx="120" cy="85" r="3.5" fill="#0B192C"/>
+            <text x="146" y="79" font-size="13" font-weight="700" fill="#0B192C">r</text>
           </svg>`
       };
       return svgs[shapeId] || svgs.tabung;
@@ -1516,8 +1521,8 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Latar kisi koordinat alam futuristik halus
-      ctx.strokeStyle = "rgba(4, 120, 87, 0.08)";
+      // Latar kisi koordinat matematika biru presisi
+      ctx.strokeStyle = "rgba(29, 78, 216, 0.08)";
       ctx.lineWidth = 1;
       for (let gx = 0; gx < w; gx += 30) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
@@ -1587,36 +1592,36 @@
           p(-sx, sy, -sz), p(sx, sy, -sz), p(sx, sy, sz), p(-sx, sy, sz)
         ];
         const faces = [
-          { idx: [0,1,2,3], c: "rgba(16, 185, 129, 0.22)" },
-          { idx: [4,5,6,7], c: "rgba(16, 185, 129, 0.35)" },
+          { idx: [0,1,2,3], c: "rgba(59, 130, 246, 0.22)" },
+          { idx: [4,5,6,7], c: "rgba(59, 130, 246, 0.35)" },
           { idx: [0,1,5,4], c: "rgba(2, 132, 199, 0.20)" },
           { idx: [2,3,7,6], c: "rgba(2, 132, 199, 0.28)" },
-          { idx: [1,2,6,5], c: "rgba(4, 120, 87, 0.26)" },
-          { idx: [0,3,7,4], c: "rgba(4, 120, 87, 0.18)" }
+          { idx: [1,2,6,5], c: "rgba(29, 78, 216, 0.26)" },
+          { idx: [0,3,7,4], c: "rgba(29, 78, 216, 0.18)" }
         ];
         faces.sort((a, b) => {
           const za = a.idx.reduce((acc, i) => acc + v[i].z, 0) / 4;
           const zb = b.idx.reduce((acc, i) => acc + v[i].z, 0) / 4;
           return zb - za;
         });
-        faces.forEach((f) => drawPoly(f.idx.map((i) => v[i]), f.c, "#047857"));
+        faces.forEach((f) => drawPoly(f.idx.map((i) => v[i]), f.c, "#1D4ED8"));
         if (m3.showCrossSection) {
           drawSeg(v[0], v[6], "#B45309", 2.2, true);
-          drawLabel(v[6], m3.shape === "kubus" ? `s = ${r} cm` : `p=${r}, l=${l}, t=${t}`, "#0F172A");
+          drawLabel(v[6], m3.shape === "kubus" ? `s = ${r} cm` : `p=${r}, l=${l}, t=${t}`, "#0B192C");
         }
       } else if (m3.shape === "prisma") {
         const halfT = t / 2;
         const ax = -r / 2, bx = r / 2, az = -l / 2, bz = l / 2;
         const A = p(ax, -halfT, az), B = p(bx, -halfT, az), C = p(ax, -halfT, bz);
         const D = p(ax, halfT, az), E = p(bx, halfT, az), F = p(ax, halfT, bz);
-        drawPoly([A, B, C], "rgba(16,185,129,0.28)", "#047857");
-        drawPoly([A, B, E, D], "rgba(2,132,199,0.22)", "#047857");
-        drawPoly([B, C, F, E], "rgba(4,120,87,0.28)", "#047857");
-        drawPoly([A, C, F, D], "rgba(16,185,129,0.20)", "#047857");
-        drawPoly([D, E, F], "rgba(110,231,183,0.42)", "#047857");
+        drawPoly([A, B, C], "rgba(59,130,246,0.28)", "#1D4ED8");
+        drawPoly([A, B, E, D], "rgba(2,132,199,0.22)", "#1D4ED8");
+        drawPoly([B, C, F, E], "rgba(29,78,216,0.28)", "#1D4ED8");
+        drawPoly([A, C, F, D], "rgba(59,130,246,0.20)", "#1D4ED8");
+        drawPoly([D, E, F], "rgba(147,197,253,0.42)", "#1D4ED8");
         if (m3.showCrossSection) {
-          drawLabel({ x: (A.x + B.x)/2, y: (A.y + B.y)/2 + 12 }, `a = ${r} cm`, "#0F172A");
-          drawLabel({ x: E.x + 6, y: (B.y + E.y)/2 }, `t = ${t} cm`, "#047857");
+          drawLabel({ x: (A.x + B.x)/2, y: (A.y + B.y)/2 + 12 }, `a = ${r} cm`, "#0B192C");
+          drawLabel({ x: E.x + 6, y: (B.y + E.y)/2 }, `t = ${t} cm`, "#1D4ED8");
         }
       } else if (m3.shape === "limas") {
         const hs = r / 2;
@@ -1625,17 +1630,17 @@
         const apex = p(0, ht, 0);
         const centerBase = p(0, -ht, 0);
         const midSide = p(hs, -ht, 0);
-        drawPoly([v0, v1, v2, v3], "rgba(254, 243, 199, 0.65)", "#B45309");
-        drawPoly([v0, v1, apex], "rgba(245, 158, 11, 0.25)", "#B45309");
-        drawPoly([v1, v2, apex], "rgba(217, 119, 6, 0.30)", "#B45309");
-        drawPoly([v2, v3, apex], "rgba(245, 158, 11, 0.22)", "#B45309");
-        drawPoly([v3, v0, apex], "rgba(217, 119, 6, 0.18)", "#B45309");
+        drawPoly([v0, v1, v2, v3], "rgba(219, 234, 254, 0.7)", "#1E40AF");
+        drawPoly([v0, v1, apex], "rgba(59, 130, 246, 0.25)", "#1E40AF");
+        drawPoly([v1, v2, apex], "rgba(29, 78, 216, 0.30)", "#1E40AF");
+        drawPoly([v2, v3, apex], "rgba(59, 130, 246, 0.22)", "#1E40AF");
+        drawPoly([v3, v0, apex], "rgba(29, 78, 216, 0.18)", "#1E40AF");
         if (m3.showCrossSection) {
           drawSeg(apex, centerBase, "#0284C7", 2.5, false);
-          drawSeg(apex, midSide, "#DC2626", 2.2, true);
-          drawSeg(centerBase, midSide, "#0F172A", 1.8, true);
+          drawSeg(apex, midSide, "#B45309", 2.2, true);
+          drawSeg(centerBase, midSide, "#0B192C", 1.8, true);
           drawLabel({ x: centerBase.x + 6, y: (apex.y + centerBase.y)/2 }, `t=${t}`, "#0284C7");
-          drawLabel({ x: midSide.x + 6, y: (apex.y + midSide.y)/2 }, `t_s`, "#DC2626");
+          drawLabel({ x: midSide.x + 6, y: (apex.y + midSide.y)/2 }, `t_s`, "#B45309");
         }
       } else if (m3.shape === "tabung") {
         const segs = 28;
@@ -1646,18 +1651,18 @@
           topPts.push(p(r * Math.cos(ang), ht, r * Math.sin(ang)));
           botPts.push(p(r * Math.cos(ang), -ht, r * Math.sin(ang)));
         }
-        drawPoly(botPts, "rgba(4, 120, 87, 0.20)", "#047857");
+        drawPoly(botPts, "rgba(29, 78, 216, 0.20)", "#1D4ED8");
         for (let i = 0; i < segs; i++) {
           const ni = (i + 1) % segs;
-          drawPoly([botPts[i], botPts[ni], topPts[ni], topPts[i]], "rgba(2, 132, 199, 0.16)", "rgba(4,120,87,0.32)");
+          drawPoly([botPts[i], botPts[ni], topPts[ni], topPts[i]], "rgba(2, 132, 199, 0.16)", "rgba(29,78,216,0.32)");
         }
-        drawPoly(topPts, "rgba(16, 185, 129, 0.42)", "#047857");
+        drawPoly(topPts, "rgba(59, 130, 246, 0.42)", "#1D4ED8");
         if (m3.showCrossSection) {
           const cTop = p(0, ht, 0), rTop = p(r, ht, 0), cBot = p(0, -ht, 0);
           drawSeg(cTop, rTop, "#0284C7", 2.5, false);
-          drawSeg(cTop, cBot, "#047857", 2.2, true);
+          drawSeg(cTop, cBot, "#1D4ED8", 2.2, true);
           drawLabel({ x: (cTop.x + rTop.x)/2, y: cTop.y - 6 }, `r=${r} cm`, "#0284C7");
-          drawLabel({ x: cTop.x + 6, y: (cTop.y + cBot.y)/2 }, `t=${t} cm`, "#047857");
+          drawLabel({ x: cTop.x + 6, y: (cTop.y + cBot.y)/2 }, `t=${t} cm`, "#1D4ED8");
         }
       } else if (m3.shape === "kerucut") {
         const segs = 28;
@@ -1676,11 +1681,11 @@
           drawPoly([botPts[i], botPts[ni], apex], "rgba(14, 165, 233, 0.18)", "rgba(2,132,199,0.35)");
         }
         if (m3.showCrossSection) {
-          drawSeg(apex, cBot, "#047857", 2.5, false);
-          drawSeg(cBot, rBot, "#0F172A", 2.2, false);
+          drawSeg(apex, cBot, "#1D4ED8", 2.5, false);
+          drawSeg(cBot, rBot, "#0B192C", 2.2, false);
           drawSeg(apex, rBot, "#B45309", 2.4, true);
-          drawLabel({ x: cBot.x - 32, y: (apex.y + cBot.y)/2 }, `t=${t}`, "#047857");
-          drawLabel({ x: (cBot.x + rBot.x)/2, y: cBot.y + 14 }, `r=${r}`, "#0F172A");
+          drawLabel({ x: cBot.x - 32, y: (apex.y + cBot.y)/2 }, `t=${t}`, "#1D4ED8");
+          drawLabel({ x: (cBot.x + rBot.x)/2, y: cBot.y + 14 }, `r=${r}`, "#0B192C");
           drawLabel({ x: (apex.x + rBot.x)/2 + 6, y: (apex.y + rBot.y)/2 }, `s=${fmtNum(Math.sqrt(r*r + t*t))}`, "#B45309");
         }
       } else if (m3.shape === "bola") {
@@ -1688,14 +1693,14 @@
         const edge = p(r, 0, 0);
         const radPx = Math.hypot(edge.x - c.x, edge.y - c.y) || r * scale;
         const grad = ctx.createRadialGradient(c.x - radPx * 0.3, c.y - radPx * 0.3, radPx * 0.1, c.x, c.y, radPx);
-        grad.addColorStop(0, "rgba(236, 253, 245, 0.95)");
-        grad.addColorStop(0.65, "rgba(52, 211, 153, 0.55)");
-        grad.addColorStop(1, "rgba(4, 120, 87, 0.72)");
+        grad.addColorStop(0, "rgba(239, 246, 255, 0.95)");
+        grad.addColorStop(0.65, "rgba(96, 165, 250, 0.55)");
+        grad.addColorStop(1, "rgba(29, 78, 216, 0.72)");
         ctx.beginPath();
         ctx.arc(c.x, c.y, radPx, 0, Math.PI * 2);
         ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = "#047857";
+        ctx.strokeStyle = "#1D4ED8";
         ctx.lineWidth = 2;
         ctx.stroke();
 
@@ -1706,11 +1711,11 @@
           const ang = (i / segs) * Math.PI * 2;
           eqPts.push(p(r * Math.cos(ang), 0, r * Math.sin(ang)));
         }
-        drawPoly(eqPts, null, "rgba(6, 95, 70, 0.5)", true);
+        drawPoly(eqPts, null, "rgba(30, 64, 175, 0.5)", true);
         if (m3.showCrossSection) {
-          drawSeg(c, edge, "#0F172A", 2.4, false);
-          ctx.beginPath(); ctx.arc(c.x, c.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#0F172A"; ctx.fill();
-          drawLabel({ x: (c.x + edge.x)/2, y: c.y - 8 }, `r = ${r} cm`, "#0F172A");
+          drawSeg(c, edge, "#0B192C", 2.4, false);
+          ctx.beginPath(); ctx.arc(c.x, c.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#0B192C"; ctx.fill();
+          drawLabel({ x: (c.x + edge.x)/2, y: c.y - 8 }, `r = ${r} cm`, "#0B192C");
         }
       }
     }
@@ -1792,7 +1797,7 @@
         const yTop = padT + plotH - barH;
         pts.push({ x: xCenter, y: yTop });
 
-        ctx.fillStyle = mode === "volume" ? "#0284C7" : mode === "luas" ? "#D97706" : "#047857";
+        ctx.fillStyle = mode === "volume" ? "#0284C7" : mode === "luas" ? "#D97706" : "#1D4ED8";
         ctx.fillRect(xCenter - barW / 2, yTop, barW, barH);
 
         // Nilai di atas batang
@@ -1833,7 +1838,7 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = "#F4FAF6";
+      ctx.fillStyle = "#F0F6FC";
       ctx.fillRect(0, 0, w, h);
 
       const cx = w / 2;
@@ -1859,13 +1864,13 @@
         ctx.lineTo(cx + pw/2 + lw, baseY - h1 - lw*0.6);
         ctx.lineTo(cx + pw/2, baseY - h1);
         ctx.closePath();
-        ctx.fillStyle = "rgba(16, 185, 129, 0.3)";
+        ctx.fillStyle = "rgba(59, 130, 246, 0.3)";
         ctx.fill();
         ctx.stroke();
       } else {
         // Silinder dasar
         ctx.fillStyle = "rgba(2, 132, 199, 0.22)";
-        ctx.strokeStyle = "#047857";
+        ctx.strokeStyle = "#1D4ED8";
         ctx.lineWidth = 2;
         ctx.fillRect(cx - rw, baseY - h1, rw * 2, h1);
         ctx.strokeRect(cx - rw, baseY - h1, rw * 2, h1);
@@ -1873,7 +1878,7 @@
         // Alas elips
         ctx.beginPath();
         ctx.ellipse(cx, baseY, rw, Math.max(6, rw * 0.22), 0, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(4, 120, 87, 0.22)";
+        ctx.fillStyle = "rgba(29, 78, 216, 0.22)";
         ctx.fill();
         ctx.stroke();
 
@@ -1891,19 +1896,19 @@
           ctx.beginPath();
           ctx.arc(cx, baseY - h1, rw, Math.PI, 0);
           ctx.closePath();
-          ctx.fillStyle = "rgba(16, 185, 129, 0.34)";
+          ctx.fillStyle = "rgba(59, 130, 246, 0.34)";
           ctx.fill();
           ctx.stroke();
         } else {
           ctx.beginPath();
           ctx.ellipse(cx, baseY - h1, rw, Math.max(6, rw * 0.22), 0, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(16, 185, 129, 0.34)";
+          ctx.fillStyle = "rgba(59, 130, 246, 0.34)";
           ctx.fill();
           ctx.stroke();
         }
       }
 
-      ctx.fillStyle = calc.meetsTarget ? "#047857" : "#B45309";
+      ctx.fillStyle = calc.meetsTarget ? "#1D4ED8" : "#B45309";
       ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
@@ -3057,10 +3062,10 @@
         ensureSpace(14);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(12);
-        doc.setTextColor(4, 120, 87);
+        doc.setTextColor(29, 78, 216);
         doc.text(text, margin, y);
         y += 2;
-        doc.setDrawColor(212, 228, 218);
+        doc.setDrawColor(203, 221, 240);
         doc.line(margin, y, pageW - margin, y);
         y += 6;
       }
@@ -3069,14 +3074,14 @@
         const cleanVal = String(val || "-").replace(/[^\x20-\x7E\xA0-\xFF\n]/g, " ");
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10);
-        doc.setTextColor(15, 23, 42);
+        doc.setTextColor(11, 25, 44);
         const linesLabel = doc.splitTextToSize(label, contentW);
         ensureSpace(linesLabel.length * 5 + 8);
         doc.text(linesLabel, margin, y);
         y += linesLabel.length * 4.5 + 1;
 
         doc.setFont("helvetica", "normal");
-        doc.setTextColor(51, 65, 85);
+        doc.setTextColor(43, 65, 92);
         const linesVal = doc.splitTextToSize(cleanVal, contentW);
         linesVal.forEach((line) => {
           ensureSpace(6);
@@ -3087,12 +3092,12 @@
       }
 
       // Header Dokumen
-      doc.setFillColor(4, 120, 87);
+      doc.setFillColor(29, 78, 216);
       doc.rect(0, 0, pageW, 28, "F");
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(15);
-      doc.text("LAPORAN EKSPEDISI STEM & LAB MAYA", margin, 12);
+      doc.text("LAPORAN SOLUSI MATH SNIPER & LAB MAYA", margin, 12);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.text(`${CONFIG.identitas.sekolah} | ${CONFIG.identitas.mapel} (${CONFIG.identitas.kelasFase}) | ${CONFIG.identitas.topik}`, margin, 20);
@@ -3110,7 +3115,7 @@
         body: metaRows,
         theme: "grid",
         styles: { fontSize: 9.5, cellPadding: 2.5 },
-        columnStyles: { 0: { fontStyle: "bold", fillColor: [240, 247, 243] }, 2: { fontStyle: "bold", fillColor: [240, 247, 243] } },
+        columnStyles: { 0: { fontStyle: "bold", fillColor: [239, 246, 255] }, 2: { fontStyle: "bold", fillColor: [239, 246, 255] } },
         margin: { left: margin, right: margin }
       });
       y = doc.lastAutoTable.finalY + 8;
@@ -3146,7 +3151,7 @@
         head: [["No", "Bangun Ruang", "Dimensi (cm)", "Unsur Miring", "Luas Permukaan", "Volume", "Rasio Lp/V"]],
         body: tableBody,
         theme: "striped",
-        headStyles: { fillColor: [4, 120, 87], fontSize: 8.5 },
+        headStyles: { fillColor: [29, 78, 216], fontSize: 8.5 },
         styles: { fontSize: 8.5, cellPadding: 2.2 },
         margin: { left: margin, right: margin }
       });
