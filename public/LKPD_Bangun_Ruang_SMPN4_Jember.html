@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekspedisi Geo-Nusantara: Lab Maya Bangun Ruang — SMPN 4 Jember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Library Ekspor PDF (Versi Tetap dari cdnjs.cloudflare.com) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <style>
+    :root {
+      --bg-canvas: #F3F8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E6F1EB;
+      --bg-muted: #F0F5F2;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #526375;
+      --border-hairline: #D4E4DA;
+      --border-strong: #94B8A5;
+      --accent-emerald: #047857;
+      --accent-emerald-hover: #065F46;
+      --accent-emerald-soft: #ECFDF5;
+      --accent-cerulean: #0284C7;
+      --accent-cerulean-soft: #E0F2FE;
+      --accent-amber: #B45309;
+      --accent-amber-soft: #FEF3C7;
+      --accent-danger: #B91C1C;
+      --accent-danger-soft: #FEE2E2;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --fs-scale: 1;
+    }
+
+    html[data-font-size="large"] { --fs-scale: 1.12; }
+    html[data-font-size="xlarge"] { --fs-scale: 1.24; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: calc(15px * var(--fs-scale));
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 90% 14%, rgba(2, 132, 199, 0.07) 0%, transparent 28%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--accent-cerulean);
+      outline-offset: 2px;
+    }
+
+    /* Header 3-Zona Ramping */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: calc(17px * var(--fs-scale));
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 420px;
+      min-width: 140px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cerulean));
+      width: 0%;
+      transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .progress-label {
+      font-size: calc(13px * var(--fs-scale));
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: calc(13px * var(--fs-scale));
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    /* Container Utama */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Peta Misi / Stepper Horizontal */
+    .stepper-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stepper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: calc(13px * var(--fs-scale));
+      color: var(--text-muted);
+    }
+
+    .stepper-list {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(84px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .step-btn.active {
+      background: var(--accent-emerald);
+      border-color: var(--accent-emerald);
+      color: #FFFFFF;
+    }
+
+    .step-btn.done:not(.active) {
+      background: var(--accent-emerald-soft);
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .step-num {
+      font-size: calc(11px * var(--fs-scale));
+      font-weight: 700;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .step-name {
+      font-size: calc(12px * var(--fs-scale));
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Kartu Tahap Utama */
+    .stage-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-kicker {
+      font-size: calc(13px * var(--fs-scale));
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stage-title {
+      margin: 0 0 8px 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .stage-lead {
+      margin: 0 0 20px 0;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    /* Maskot Callout — tanpa garis kiri tebal */
+    .mascot-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+    }
+
+    .mascot-avatar {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .mascot-speaker {
+      font-weight: 700;
+      font-size: calc(14px * var(--fs-scale));
+      color: var(--accent-emerald);
+      margin-bottom: 2px;
+    }
+
+    .mascot-text {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: calc(14.5px * var(--fs-scale));
+    }
+
+    /* Grid & Form Kontrol */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-lab {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-lab {
+        grid-template-columns: 1fr;
+      }
+      .stage-card {
+        padding: 18px 16px;
+      }
+      .topbar-progress {
+        display: none;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      font-size: calc(14px * var(--fs-scale));
+    }
+
+    .field-hint {
+      display: block;
+      font-size: calc(12.5px * var(--fs-scale));
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .input-ctrl,
+    .textarea-ctrl,
+    .select-ctrl {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      min-height: 44px;
+      transition: border-color 150ms ease;
+    }
+
+    .textarea-ctrl {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* Tombol Aksi */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-amber {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-emerald-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-amber {
+      background: var(--accent-amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover:not(:disabled) {
+      background: #92400E;
+    }
+
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .seg-tab {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .seg-tab.active {
+      background: var(--bg-surface);
+      color: var(--accent-emerald);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Panel Materi & Lab */
+    .surface-panel {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .formula-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: calc(13.5px * var(--fs-scale));
+      color: var(--text-primary);
+    }
+
+    .canvas-stage {
+      width: 100%;
+      background: linear-gradient(180deg, #F8FCFA 0%, #EBF5EF 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .canvas-stage canvas:active {
+      cursor: grabbing;
+    }
+
+    .canvas-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: calc(12.5px * var(--fs-scale));
+      color: var(--text-muted);
+    }
+
+    /* Slider Kontrol */
+    .slider-row {
+      margin-bottom: 14px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      font-size: calc(13.5px * var(--fs-scale));
+      font-weight: 600;
+    }
+
+    .slider-val {
+      color: var(--accent-cerulean);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    /* KPI Pembacaan Simulasi */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .metric-cell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: calc(12px * var(--fs-scale));
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-num {
+      font-size: calc(16px * var(--fs-scale));
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Tabel Data Simulasi */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13px * var(--fs-scale));
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Kotak Feedback / Alert Terpandu */
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      margin-top: 12px;
+      font-size: calc(13.5px * var(--fs-scale));
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .alert-info {
+      background: var(--accent-cerulean-soft);
+      border-color: #BAE6FD;
+      color: #075985;
+    }
+
+    .alert-warn {
+      background: var(--accent-amber-soft);
+      border-color: #FDE68A;
+      color: #78350F;
+    }
+
+    .alert-ok {
+      background: var(--accent-emerald-soft);
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .alert-err {
+      background: var(--accent-danger-soft);
+      border-color: #FECACA;
+      color: #991B1B;
+    }
+
+    /* Pilihan Kuis & Matching */
+    .quiz-item {
+      padding: 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-muted);
+      margin-bottom: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      min-height: 44px;
+      margin-top: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .opt-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .opt-btn.selected {
+      background: var(--accent-cerulean-soft);
+      border-color: var(--accent-cerulean);
+      font-weight: 600;
+    }
+
+    .opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: #065F46;
+    }
+
+    .opt-btn.wrong {
+      background: var(--accent-danger-soft);
+      border-color: var(--accent-danger);
+      color: #991B1B;
+    }
+
+    /* Drag / Order Activity */
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    /* Lencana Rekap */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .badge-card {
+      padding: 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-muted);
+      text-align: center;
+    }
+
+    .badge-card.earned {
+      background: var(--accent-emerald-soft);
+      border-color: #6EE7B7;
+    }
+
+    /* Modal Konfirmasi & Bantuan */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Konfeti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+      font-size: calc(12.5px * var(--fs-scale));
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--accent-emerald);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP BAR 3-ZONA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#047857" />
+              <stop offset="100%" stop-color="#0284C7" />
+            </linearGradient>
+          </defs>
+          <polygon points="16,2 29,9 29,23 16,30 3,23 3,9" fill="url(#logoGrad)" />
+          <ellipse cx="16" cy="11" rx="8" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+          <path d="M8 11 v10 c0 1.8 3.6 3.2 8 3.2 s8-1.4 8-3.2 v-10" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+        </svg>
+        <span>Ekspedisi Geo-Nusantara</span>
+      </div>
+
+      <div class="topbar-progress" aria-label="Progres misi belajar">
+        <div class="progress-track">
+          <div id="top-progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="top-progress-text" class="progress-label tabular-nums">0 / 8 Misi</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-font" class="btn-icon" aria-label="Ubah ukuran huruf">
+          Aa <span id="font-label">Normal</span>
+        </button>
+        <button type="button" id="btn-sound" class="btn-icon" aria-label="Suara efek">
+          <span id="sound-icon">🔊</span> <span id="sound-label">Suara</span>
+        </button>
+        <button type="button" id="btn-reset" class="btn-icon" aria-label="Mulai ulang seluruh misi">
+          ↺ Mulai Ulang
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- STEPPER PETA MISI -->
+    <nav class="stepper-wrap" aria-label="Peta misi pembelajaran">
+      <div class="stepper-meta">
+        <span id="meta-school">SMPN 4 Jember · Matematika Kelas IX (Fase D) · Durasi 4 JP (± 40 menit)</span>
+        <span id="meta-score" class="tabular-nums">Poin: 0 · ★ 0</span>
+      </div>
+      <div id="stepper-list" class="stepper-list"></div>
+    </nav>
+
+    <!-- KARTU KONTEN TAHAP AKTIF -->
+    <section id="stage-container" class="stage-card" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Media Pembelajaran Interaktif STEM + Lab Maya · SMPN 4 Jember</span>
+    <div>
+      <button type="button" id="btn-sources" class="footer-link">Fakta Sains & Sumber Rujukan</button>
+      <button type="button" id="btn-download-html" class="footer-link">Unduh File HTML Mandiri (Guru)</button>
+    </div>
+  </footer>
+
+  <!-- MODAL KONFIRMASI & RUJUKAN -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h2 id="modal-title" style="margin:0 0 10px 0; font-size:1.2rem;">Konfirmasi</h2>
+      <div id="modal-body" style="color:var(--text-secondary); margin-bottom:18px;"></div>
+      <div id="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       BAGIAN 1: OBJEK KONFIGURASI GURU (MUDAH DIEDIT)
+       Guru dapat mengubah identitas sekolah, tujuan pembelajaran, parameter lab,
+       soal kuis, dan teks pengantar langsung di objek CONFIG di bawah ini.
+       ============================================================================ */
+    const CONFIG = {
+      identitas: {
+        sekolah: "SMPN 4 Jember",
+        mapel: "Matematika",
+        kelasFase: "Kelas IX · Fase D",
+        topik: "Bangun Ruang Sisi Datar & Sisi Lengkung",
+        topikSingkat: "BangunRuang",
+        durasi: "4 JP (± 40 menit)",
+        maskotNama: "BioBot Geo & Kapten Raka",
+        misiBesar: "Merancang Sistem Penampung Air Hujan & Kubah Konservasi Ramah Lingkungan di Taman Riset SMPN 4 Jember."
+      },
+      tujuanPembelajaran: [
+        "Mengidentifikasi unsur-unsur dan jaring-jaring bangun ruang sisi datar (kubus, balok, prisma, limas) serta sisi lengkung (tabung, kerucut, bola).",
+        "Menentukan dan menganalisis perubahan luas permukaan serta volume bangun ruang akibat manipulasi dimensi (jari-jari, sisi, dan tinggi) melalui Lab Maya.",
+        "Merancang solusi rekayasa wadah konservasi air hemat bahan dengan kapasitas optimal menggunakan konsep bangun ruang."
+      ],
+      asumsiSimulasi: [
+        "Ketebalan dinding wadah diabaikan (ukuran ruang dalam dianggap sama dengan ukuran sisi luar).",
+        "Konstanta pi menggunakan nilai presisi komputer (3,14159...) lalu dibulatkan 2 angka di belakang koma; bentuk eksak dalam pi turut ditampilkan.",
+        "Seluruh bangun ruang diasumsikan tegak dan beraturan sehingga teorema Pythagoras berlaku tepat untuk garis pelukis kerucut dan tinggi sisi tegak limas.",
+        "Semua ukuran panjang menggunakan satuan sentimeter (cm), luas dalam cm², dan volume dalam cm³ (1.000 cm³ = 1 liter)."
+      ],
+      sumberRujukan: [
+        "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (Kemendikbudristek). Buku Panduan Guru & Siswa Matematika SMP/MTs Kelas IX (Kurikulum Merdeka) — Bab Bangun Ruang.",
+        "Badan Standar, Kurikulum, dan Asesmen Pendidikan (BSKAP) — Capaian Pembelajaran Matematika Fase D (SMP Kelas VII–IX).",
+        "Geometri Ruang Klasik (Prinsip Perbandingan Archimedes: Volume Kerucut : Bola : Tabung = 1 : 2 : 3 saat jari-jari sama dan tinggi = 2r)."
+      ],
+      rentangDimensi: {
+        minR: 2, maxR: 15, step: 0.5,
+        minT: 2, maxT: 25, step: 0.5
+      },
+      shapesCatalog: {
+        kubus: {
+          id: "kubus", nama: "Kubus", kategori: "Sisi Datar",
+          deskripsi: "Memiliki 6 sisi berbentuk persegi kongruen, 12 rusuk sama panjang, dan 8 titik sudut.",
+          rumusLp: "Lp = 6 × s²",
+          rumusV: "V = s³",
+          miskonsepsi: "Hati-hati: luas permukaan menghitung luas 6 kulit luar (cm²), bukan mengalikan s × s × s."
+        },
+        balok: {
+          id: "balok", nama: "Balok", kategori: "Sisi Datar",
+          deskripsi: "Memiliki 3 pasang sisi persegi panjang yang sejajar dan kongruen (panjang p, lebar l, tinggi t).",
+          rumusLp: "Lp = 2(p·l + p·t + l·t)",
+          rumusV: "V = p × l × t",
+          miskonsepsi: "Jangan lupa mengalikan 2 pada jumlah tiga pasang sisi (atas-bawah, depan-belakang, kiri-kanan)."
+        },
+        prisma: {
+          id: "prisma", nama: "Prisma Segitiga", kategori: "Sisi Datar",
+          deskripsi: "Prisma tegak beralas segitiga siku-siku (alas a, tinggi segitiga b) dan tinggi prisma t.",
+          rumusLp: "Lp = (2 × L_alas) + (K_alas × t)",
+          rumusV: "V = L_alas × t = (½ × a × b) × t",
+          miskonsepsi: "Bedakan tinggi segitiga alas (b) dengan tinggi prisma (t) yang menghubungkan alas dan tutup."
+        },
+        limas: {
+          id: "limas", nama: "Limas Segiempat", kategori: "Sisi Datar",
+          deskripsi: "Alas persegi (sisi s) dengan 4 sisi tegak segitiga mengerucut ke titik puncak setinggi t.",
+          rumusLp: "Lp = s² + 4 × (½ × s × t_s), dengan t_s = √((s/2)² + t²)",
+          rumusV: "V = ⅓ × s² × t",
+          miskonsepsi: "Tinggi limas (t) tegak lurus ke pusat alas dipakai untuk Volume; tinggi sisi tegak (t_s) miring dipakai untuk Luas Permukaan!"
+        },
+        tabung: {
+          id: "tabung", nama: "Tabung", kategori: "Sisi Lengkung",
+          deskripsi: "Memiliki alas dan tutup lingkaran kongruen (jari-jari r) serta selimut persegi panjang (panjang 2πr, lebar t).",
+          rumusLp: "Lp = 2πr(r + t) = 2πr² + 2πrt",
+          rumusV: "V = πr²t",
+          miskonsepsi: "Jika tangki tanpa tutup, luas permukaan hanya 1 tutup alas + selimut: πr² + 2πrt."
+        },
+        kerucut: {
+          id: "kerucut", nama: "Kerucut", kategori: "Sisi Lengkung",
+          deskripsi: "Memiliki 1 alas lingkaran (jari-jari r), 1 titik puncak setinggi t, dan garis pelukis miring s = √(r² + t²).",
+          rumusLp: "Lp = πr(r + s) = πr² + πrs",
+          rumusV: "V = ⅓πr²t",
+          miskonsepsi: "Kesalahan tersering: memakai t untuk luas selimut (seharusnya s) atau memakai s untuk volume (seharusnya t)!"
+        },
+        bola: {
+          id: "bola", nama: "Bola", kategori: "Sisi Lengkung",
+          deskripsi: "Seluruh titik di kulit berjarak sama (jari-jari r) dari titik pusat. Tanpa rusuk dan tanpa titik sudut.",
+          rumusLp: "Lp = 4πr²",
+          rumusV: "V = (4/3)πr³",
+          miskonsepsi: "Volume bola menggunakan pangkat tiga (r³), sedangkan luas permukaan bola menggunakan pangkat dua (4πr²)."
+        }
+      },
+      kuisKonsep: [
+        {
+          id: "k1",
+          tanya: "Sebuah kerucut memiliki jari-jari r = 6 cm dan tinggi tegak t = 8 cm. Berapakah panjang garis pelukis (s) yang digunakan untuk menghitung luas selimutnya?",
+          opsi: ["10 cm", "14 cm", "48 cm", "7 cm"],
+          benar: 0,
+          hint1: "Ingat segitiga siku-siku di dalam kerucut: sisi miringnya adalah garis pelukis s, dengan alas r dan tinggi t.",
+          hint2: "Gunakan Pythagoras: s = √(r² + t²) = √(6² + 8²) = √(36 + 64).",
+          penjelasan: "Tepat! s = √(6² + 8²) = √100 = 10 cm. Nilai s inilah yang masuk ke rumus luas selimut π·r·s."
+        },
+        {
+          id: "k2",
+          tanya: "Mengapa tabung dan kerucut dengan alas serta tinggi sama memiliki perbandingan volume 3 : 1?",
+          opsi: [
+            "Karena luas selimut tabung tiga kali luas selimut kerucut",
+            "Karena kerucut meruncing ke satu titik puncak sehingga isinya tepat sepertiga dari tabung dengan alas dan tinggi yang sama",
+            "Karena jari-jari kerucut lebih kecil dari tabung",
+            "Karena kerucut tidak memiliki tutup lingkaran"
+          ],
+          benar: 1,
+          hint1: "Bandingkan rumus V_tabung = πr²t dan V_kerucut = ⅓πr²t.",
+          hint2: "Sama seperti hubungan prisma dan limas, bangun yang meruncing ke puncak memiliki faktor pengali ⅓.",
+          penjelasan: "Benar! V_kerucut = ⅓ × V_tabung ketika r dan t sama, persis seperti hubungan limas terhadap prisma."
+        }
+      ],
+      evaluasiSoal: [
+        {
+          id: "e1",
+          tanya: "Tim riset SMPN 4 Jember membuat pot hidroponik berbentuk tabung tertutup berjari-jari 7 cm dan tinggi 10 cm (gunakan π = 22/7). Berapakah volume pot tersebut?",
+          opsi: ["1.540 cm³", "440 cm³", "748 cm³", "3.080 cm³"],
+          benar: 0,
+          hint1: "Gunakan rumus volume tabung V = π × r² × t.",
+          hint2: "Hitung (22/7) × 7 × 7 × 10.",
+          penjelasan: "V = (22/7) × 7² × 10 = 22 × 7 × 10 = 1.540 cm³ (atau 1,54 liter)."
+        },
+        {
+          id: "e2",
+          tanya: "Jika jari-jari sebuah tangki bola diperbesar menjadi 2 kali lipat dari ukuran semula, bagaimana perubahan volumenya?",
+          opsi: [
+            "Menjadi 2 kali lipat",
+            "Menjadi 4 kali lipat",
+            "Menjadi 8 kali lipat",
+            "Tetap sama karena bentuknya masih bola"
+          ],
+          benar: 2,
+          hint1: "Perhatikan pangkat jari-jari r pada rumus volume bola V = (4/3)πr³.",
+          hint2: "Jika r diganti menjadi 2r, maka (2r)³ = ... × r³.",
+          penjelasan: "Karena V_bola sebanding dengan r³, menggandakan jari-jari menghasilkan (2)³ = 8 kali volume semula!"
+        },
+        {
+          id: "e3",
+          tanya: "Atap menara pengamat taman sekolah berbentuk limas segiempat beraturan dengan panjang sisi alas 12 m dan tinggi limas 8 m. Berapa tinggi sisi tegak segitiga (t_s) untuk memasang gentengnya?",
+          opsi: ["10 m", "14,4 m", "20 m", "8 m"],
+          benar: 0,
+          hint1: "Jarak dari pusat alas persegi ke tepi sisi alas adalah setengah dari panjang sisi (½ × 12 m = 6 m).",
+          hint2: "Hitung t_s = √((s/2)² + t²) = √(6² + 8²).",
+          penjelasan: "Setengah sisi alas = 6 m dan tinggi limas = 8 m, sehingga t_s = √(6² + 8²) = 10 m."
+        },
+        {
+          id: "e4",
+          tanya: "Diketahui kerucut, bola, dan tabung memiliki jari-jari r yang sama, serta tinggi kerucut dan tabung sama dengan diameter bola (t = 2r). Perbandingan Volume Kerucut : Bola : Tabung adalah...",
+          opsi: ["1 : 2 : 3", "1 : 3 : 4", "2 : 3 : 6", "1 : 1 : 3"],
+          benar: 0,
+          hint1: "Substitusikan t = 2r ke V_kerucut = ⅓πr²t dan V_tabung = πr²t.",
+          hint2: "Didapat V_kerucut = (2/3)πr³, V_bola = (4/3)πr³, V_tabung = (6/3)πr³.",
+          penjelasan: "Tepat! Penemuan klasik Archimedes: (2/3) : (4/3) : (6/3) disederhanakan menjadi 1 : 2 : 3."
+        },
+        {
+          id: "e5",
+          tanya: "Sebuah bak penampung air berbentuk balok berukuran panjang 50 cm, lebar 40 cm, dan tinggi 30 cm dibuat tanpa tutup atas. Berapakah luas bahan papan yang dibutuhkan?",
+          opsi: ["9.400 cm²", "7.400 cm²", "60.000 cm²", "5.400 cm²"],
+          benar: 1,
+          hint1: "Hati-hati: bak TANPA TUTUP atas, jadi sisi p × l hanya dihitung 1 kali (bagian alas).",
+          hint2: "L = (p×l) + 2(p×t) + 2(l×t) = (50×40) + 2(50×30) + 2(40×30).",
+          penjelasan: "L = 2.000 + 3.000 + 2.400 = 7.400 cm². Menghindari menghitung tutup ganda sangat penting dalam proyek teknik nyata!"
+        }
+      ]
+    };
+
+    /* ============================================================================
+       BAGIAN 2: STATE TERPUSAT & PENYIMPANAN LOCALSTORAGE
+       Seluruh jawaban dan progres siswa disimpan dalam satu objek `state`.
+       ============================================================================ */
+    const STORAGE_KEY = "lkpd_geo_nusantara_smpn4_jember_v1";
+
+    function createDefaultState() {
+      const today = new Date();
+      const tglStr = today.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      return {
+        currentStage: 0,
+        maxUnlockedStage: 0,
+        fontSize: "normal",
+        soundEnabled: true,
+        points: 0,
+        badges: [],
+        identitas: {
+          nama: "",
+          kelas: "IX-A",
+          absen: "",
+          tanggal: tglStr
+        },
+        misi1: {
+          bentukDugaan: "tabung",
+          pertanyaan: "",
+          dugaan: ""
+        },
+        misi2: {
+          activeTab: "tabung",
+          kuisJawab: {},
+          kuisBenar: {},
+          urutanId: ["kerucut", "tabung", "bola"], // user sorts or confirms order
+          urutanChecked: false,
+          urutanBenar: false
+        },
+        misi3: {
+          shape: "tabung",
+          dimR: 7,
+          dimT: 10,
+          dimL: 6,
+          rotX: 0.42,
+          rotY: 0.55,
+          showCrossSection: true,
+          varBebas: "",
+          varTerikat: "",
+          varKontrol: "",
+          catatanLab: "",
+          records: []
+        },
+        misi4: {
+          metricChart: "volume",
+          polaInterpretasi: ""
+        },
+        misi5: {
+          designType: "tabung_kerucut",
+          r: 12,
+          t1: 28,
+          t2: 10,
+          l: 20,
+          alasanDesain: "",
+          prediksiManfaat: ""
+        },
+        misi6: {
+          statusHipotesis: "",
+          kesimpulan: "",
+          kaitanSehariHari: "",
+          refleksiDiri: ""
+        },
+        misi7: {
+          answers: {},
+          submitted: false,
+          score: 0
+        }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          identitas: { ...def.identitas, ...(parsed.identitas || {}) },
+          misi1: { ...def.misi1, ...(parsed.misi1 || {}) },
+          misi2: { ...def.misi2, ...(parsed.misi2 || {}) },
+          misi3: { ...def.misi3, ...(parsed.misi3 || {}) },
+          misi4: { ...def.misi4, ...(parsed.misi4 || {}) },
+          misi5: { ...def.misi5, ...(parsed.misi5 || {}) },
+          misi6: { ...def.misi6, ...(parsed.misi6 || {}) },
+          misi7: { ...def.misi7, ...(parsed.misi7 || {}) }
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Abaikan jika penyimpanan penuh atau private mode
+      }
+    }
+
+    /* ============================================================================
+       BAGIAN 3: MODEL MATEMATIS ILMIAH (GEOMETRI AKURAT)
+       ============================================================================ */
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    function fmtNum(n) {
+      return Number(round2(n)).toLocaleString("id-ID", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    /**
+     * Menghitung seluruh besaran geometris bangun ruang berdasarkan model matematis standar SMP Kelas IX.
+     * @param {string} shape - id bangun ruang
+     * @param {number} r - jari-jari atau sisi alas / panjang (cm)
+     * @param {number} t - tinggi bangun (cm)
+     * @param {number} l - lebar / tinggi segitiga alas (cm)
+     */
+    function computeGeometry(shape, r, t, l) {
+      const pi = Math.PI;
+      let sMiring = 0;
+      let luasAlas = 0;
+      let luasSelimut = 0;
+      let luasPermukaan = 0;
+      let volume = 0;
+      let piFormulaV = "";
+      let piFormulaLp = "";
+      let labelR = "Jari-jari (r)";
+      let labelT = "Tinggi (t)";
+      let labelMiring = "Garis/Sisi Miring";
+
+      switch (shape) {
+        case "kubus":
+          labelR = "Panjang Rusuk (s)";
+          luasAlas = r * r;
+          luasPermukaan = 6 * r * r;
+          volume = r * r * r;
+          sMiring = r * Math.sqrt(2);
+          labelMiring = "Diagonal Sisi";
+          piFormulaLp = `6 × ${r}² = ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `${r}³ = ${fmtNum(volume)} cm³`;
+          break;
+        case "balok":
+          labelR = "Panjang (p)";
+          labelT = "Tinggi (t)";
+          luasAlas = r * l;
+          luasPermukaan = 2 * (r * l + r * t + l * t);
+          volume = r * l * t;
+          sMiring = Math.sqrt(r * r + l * l + t * t);
+          labelMiring = "Diagonal Ruang";
+          piFormulaLp = `2(${r}·${l} + ${r}·${t} + ${l}·${t}) = ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `${r} × ${l} × ${t} = ${fmtNum(volume)} cm³`;
+          break;
+        case "prisma":
+          labelR = "Alas Segitiga (a)";
+          labelT = "Tinggi Prisma (t)";
+          sMiring = Math.sqrt(r * r + l * l);
+          labelMiring = "Sisi Miring Alas (c)";
+          luasAlas = 0.5 * r * l;
+          const kelAlas = r + l + sMiring;
+          luasSelimut = kelAlas * t;
+          luasPermukaan = 2 * luasAlas + luasSelimut;
+          volume = luasAlas * t;
+          piFormulaLp = `2(${fmtNum(luasAlas)}) + ${fmtNum(kelAlas)}×${t} = ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `½ × ${r} × ${l} × ${t} = ${fmtNum(volume)} cm³`;
+          break;
+        case "limas":
+          labelR = "Sisi Alas Persegi (s)";
+          labelT = "Tinggi Limas (t)";
+          sMiring = Math.sqrt((r / 2) * (r / 2) + t * t);
+          labelMiring = "Tinggi Sisi Tegak (t_s)";
+          luasAlas = r * r;
+          luasSelimut = 2 * r * sMiring;
+          luasPermukaan = luasAlas + luasSelimut;
+          volume = (1 / 3) * r * r * t;
+          piFormulaLp = `${r}² + 4(½·${r}·${fmtNum(sMiring)}) = ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `⅓ × ${r}² × ${t} = ${fmtNum(volume)} cm³`;
+          break;
+        case "tabung":
+          luasAlas = pi * r * r;
+          luasSelimut = 2 * pi * r * t;
+          luasPermukaan = 2 * luasAlas + luasSelimut;
+          volume = luasAlas * t;
+          sMiring = t;
+          labelMiring = "Tinggi Selimut";
+          piFormulaLp = `${fmtNum(2 * r * (r + t))}π ≈ ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `${fmtNum(r * r * t)}π ≈ ${fmtNum(volume)} cm³`;
+          break;
+        case "kerucut":
+          sMiring = Math.sqrt(r * r + t * t);
+          labelMiring = "Garis Pelukis (s)";
+          luasAlas = pi * r * r;
+          luasSelimut = pi * r * sMiring;
+          luasPermukaan = luasAlas + luasSelimut;
+          volume = (1 / 3) * luasAlas * t;
+          piFormulaLp = `${fmtNum(r * (r + sMiring))}π ≈ ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `${fmtNum((1 / 3) * r * r * t)}π ≈ ${fmtNum(volume)} cm³`;
+          break;
+        case "bola":
+          luasAlas = pi * r * r;
+          luasPermukaan = 4 * pi * r * r;
+          volume = (4 / 3) * pi * r * r * r;
+          sMiring = 2 * r;
+          labelMiring = "Diameter (d)";
+          piFormulaLp = `${fmtNum(4 * r * r)}π ≈ ${fmtNum(luasPermukaan)} cm²`;
+          piFormulaV = `${fmtNum((4 / 3) * r * r * r)}π ≈ ${fmtNum(volume)} cm³`;
+          break;
+      }
+
+      const rasioEfisiensi = volume > 0 ? luasPermukaan / volume : 0;
+      const liter = volume / 1000;
+      return {
+        shape, r, t, l,
+        sMiring, luasAlas, luasSelimut, luasPermukaan, volume, liter, rasioEfisiensi,
+        piFormulaLp, piFormulaV, labelR, labelT, labelMiring
+      };
+    }
+
+    function computeDesignSolution(m5) {
+      const pi = Math.PI;
+      const r = Number(m5.r);
+      const t1 = Number(m5.t1);
+      const t2 = Number(m5.t2);
+      const l = Number(m5.l);
+      let volume = 0;
+      let luasBahan = 0;
+      let nama = "";
+      let rumusRingkas = "";
+
+      if (m5.designType === "tabung_kerucut") {
+        nama = "Menara Tabung + Atap Kerucut";
+        const s = Math.sqrt(r * r + t2 * t2);
+        volume = pi * r * r * t1 + (1 / 3) * pi * r * r * t2;
+        luasBahan = pi * r * r + 2 * pi * r * t1 + pi * r * s;
+        rumusRingkas = `V = πr²t₁ + ⅓πr²t₂ | L_bahan = πr² + 2πrt₁ + πrs (s=${fmtNum(s)} cm)`;
+      } else if (m5.designType === "tabung_bola") {
+        nama = "Tabung + Kubah Setengah Bola";
+        volume = pi * r * r * t1 + (2 / 3) * pi * r * r * r;
+        luasBahan = pi * r * r + 2 * pi * r * t1 + 2 * pi * r * r;
+        rumusRingkas = "V = πr²t₁ + ⅔πr³ | L_bahan = 3πr² + 2πrt₁";
+      } else if (m5.designType === "tabung_saja") {
+        nama = "Tangki Tabung Tertutup";
+        volume = pi * r * r * t1;
+        luasBahan = 2 * pi * r * (r + t1);
+        rumusRingkas = "V = πr²t₁ | L_bahan = 2πr(r + t₁)";
+      } else {
+        nama = "Bak Balok Tertutup";
+        volume = r * l * t1;
+        luasBahan = 2 * (r * l + r * t1 + l * t1);
+        rumusRingkas = "V = p·l·t₁ | L_bahan = 2(pl + pt₁ + lt₁)";
+      }
+
+      const liter = volume / 1000;
+      const bahanPerLiter = liter > 0 ? luasBahan / liter : 0;
+      const meetsTarget = volume >= 15000;
+      return { nama, volume, liter, luasBahan, bahanPerLiter, meetsTarget, rumusRingkas };
+    }
+
+    /* ============================================================================
+       BAGIAN 4: AUDIO WEBAUDIO RINGAN & KONFETI (HORMATI REDUCED-MOTION)
+       ============================================================================ */
+    let audioCtx = null;
+    function playChime(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const freqs = type === "success" ? [523.25, 659.25, 783.99] : type === "click" ? [440] : [330, 262];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.06, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#047857", "#0284C7", "#D97706", "#10B981", "#38BDF8"];
+      const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 7 + Math.random() * 5,
+        h: 10 + Math.random() * 6,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.15,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ============================================================================
+       BAGIAN 5: MASKOT SVG & ILUSTRASI SVG KONSEP
+       ============================================================================ */
+    function mascotSVG() {
+      return `
+        <svg class="mascot-avatar" viewBox="0 0 64 64" role="img" aria-label="Maskot BioBot Geo">
+          <circle cx="32" cy="32" r="30" fill="#D1FAE5" stroke="#047857" stroke-width="2" />
+          <path d="M32 6 C35 12, 40 12, 42 8 C40 15, 34 16, 32 14 Z" fill="#10B981" />
+          <rect x="16" y="18" width="32" height="26" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2" />
+          <circle cx="25" cy="30" r="3.5" fill="#0284C7" />
+          <circle cx="39" cy="30" r="3.5" fill="#0284C7" />
+          <path d="M25 37 Q32 42 39 37" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" />
+          <rect x="24" y="46" width="16" height="8" rx="3" fill="#0284C7" />
+        </svg>
+      `;
+    }
+
+    function renderConceptSVG(shapeId) {
+      const svgs = {
+        kubus: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Kubus">
+            <polygon points="65,45 145,45 145,125 65,125" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+            <polygon points="65,45 100,22 180,22 145,45" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
+            <polygon points="145,45 180,22 180,102 145,125" fill="#6EE7B7" stroke="#047857" stroke-width="2"/>
+            <line x1="100" y1="22" x2="100" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="65" y1="125" x2="100" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="100" y1="102" x2="180" y2="102" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="102" y="143" font-size="13" font-weight="700" fill="#0F172A">s</text>
+            <text x="187" y="68" font-size="13" font-weight="700" fill="#0F172A">s</text>
+          </svg>`,
+        balok: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Balok">
+            <polygon points="45,55 155,55 155,125 45,125" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <polygon points="45,55 82,28 192,28 155,55" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+            <polygon points="155,55 192,28 192,98 155,125" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+            <line x1="82" y1="28" x2="82" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="45" y1="125" x2="82" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="82" y1="98" x2="192" y2="98" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <text x="95" y="142" font-size="13" font-weight="700" fill="#0F172A">p</text>
+            <text x="176" y="118" font-size="13" font-weight="700" fill="#0F172A">l</text>
+            <text x="198" y="68" font-size="13" font-weight="700" fill="#0F172A">t</text>
+          </svg>`,
+        prisma: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Prisma Segitiga">
+            <polygon points="65,130 145,130 65,85" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+            <polygon points="105,35 185,35 105,80" fill="#A7F3D0" stroke="#047857" stroke-width="2" opacity="0.8"/>
+            <polygon points="65,130 145,130 185,95 105,95" fill="#6EE7B7" opacity="0.45"/>
+            <line x1="65" y1="85" x2="105" y2="35" stroke="#047857" stroke-width="2"/>
+            <line x1="145" y1="130" x2="185" y2="80" stroke="#047857" stroke-width="2"/>
+            <line x1="65" y1="130" x2="105" y2="80" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <polygon points="105,80 185,80 105,35" fill="none" stroke="#047857" stroke-width="2"/>
+            <text x="100" y="146" font-size="13" font-weight="700" fill="#0F172A">a (alas Δ)</text>
+            <text x="42" y="112" font-size="13" font-weight="700" fill="#0F172A">b</text>
+            <text x="174" y="112" font-size="13" font-weight="700" fill="#047857">t prisma</text>
+          </svg>`,
+        limas: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Limas Segiempat">
+            <polygon points="55,132 155,132 185,102 85,102" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+            <line x1="120" y1="26" x2="55" y2="132" stroke="#B45309" stroke-width="2"/>
+            <line x1="120" y1="26" x2="155" y2="132" stroke="#B45309" stroke-width="2"/>
+            <line x1="120" y1="26" x2="185" y2="102" stroke="#B45309" stroke-width="2"/>
+            <line x1="120" y1="26" x2="85" y2="102" stroke="#B45309" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="120" y1="26" x2="120" y2="117" stroke="#0284C7" stroke-width="2.2"/>
+            <line x1="120" y1="26" x2="170" y2="117" stroke="#DC2626" stroke-dasharray="4 2" stroke-width="2"/>
+            <text x="124" y="80" font-size="12" font-weight="700" fill="#0284C7">t</text>
+            <text x="155" y="75" font-size="12" font-weight="700" fill="#DC2626">t_s</text>
+            <text x="102" y="148" font-size="12" font-weight="700" fill="#0F172A">s</text>
+          </svg>`,
+        tabung: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Tabung">
+            <path d="M70,45 L70,125 A50,16 0 0,0 170,125 L170,45 Z" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+            <ellipse cx="120" cy="45" rx="50" ry="16" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
+            <ellipse cx="120" cy="125" rx="50" ry="16" fill="none" stroke="#047857" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <line x1="120" y1="45" x2="170" y2="45" stroke="#0284C7" stroke-width="2.2"/>
+            <circle cx="120" cy="45" r="3" fill="#0284C7"/>
+            <text x="142" y="40" font-size="13" font-weight="700" fill="#0284C7">r</text>
+            <text x="178" y="90" font-size="13" font-weight="700" fill="#0F172A">t</text>
+          </svg>`,
+        kerucut: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Kerucut">
+            <path d="M120,24 L66,128 A54,16 0 0,0 174,128 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <ellipse cx="120" cy="128" rx="54" ry="16" fill="#BAE6FD" opacity="0.55" stroke="#0284C7" stroke-dasharray="4 3" stroke-width="1.6"/>
+            <line x1="120" y1="24" x2="120" y2="128" stroke="#047857" stroke-width="2.2"/>
+            <line x1="120" y1="128" x2="174" y2="128" stroke="#0F172A" stroke-width="2"/>
+            <text x="125" y="82" font-size="13" font-weight="700" fill="#047857">t</text>
+            <text x="144" y="123" font-size="13" font-weight="700" fill="#0F172A">r</text>
+            <text x="155" y="75" font-size="13" font-weight="700" fill="#B45309">s (pelukis)</text>
+          </svg>`,
+        bola: `
+          <svg viewBox="0 0 240 170" style="width:100%;max-width:260px;display:block;margin:0 auto;" aria-label="Diagram Bola">
+            <defs>
+              <radialGradient id="ballGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ECFDF5"/>
+                <stop offset="65%" stop-color="#6EE7B7"/>
+                <stop offset="100%" stop-color="#047857"/>
+              </radialGradient>
+            </defs>
+            <circle cx="120" cy="85" r="56" fill="url(#ballGrad)" stroke="#047857" stroke-width="2"/>
+            <ellipse cx="120" cy="85" rx="56" ry="17" fill="none" stroke="#065F46" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <line x1="120" y1="85" x2="176" y2="85" stroke="#0F172A" stroke-width="2.2"/>
+            <circle cx="120" cy="85" r="3.5" fill="#0F172A"/>
+            <text x="146" y="79" font-size="13" font-weight="700" fill="#0F172A">r</text>
+          </svg>`
+      };
+      return svgs[shapeId] || svgs.tabung;
+    }
+
+    /* ============================================================================
+       BAGIAN 6: RENDERER 3D CANVAS INTERAKTIF (LAB MAYA) & GRAFIK DATA
+       ============================================================================ */
+    function project3D(x, y, z, rotX, rotY, cx, cy, scale) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const persp = 420 / (420 + z2 * scale * 0.45);
+      return {
+        x: cx + x1 * scale * persp,
+        y: cy - y2 * scale * persp,
+        z: z2
+      };
+    }
+
+    function draw3DLabCanvas(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Latar kisi koordinat alam futuristik halus
+      ctx.strokeStyle = "rgba(4, 120, 87, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const m3 = state.misi3;
+      const r = Number(m3.dimR);
+      const t = Number(m3.dimT);
+      const l = Number(m3.dimL);
+      const rotX = m3.rotX;
+      const rotY = m3.rotY;
+      const cx = w / 2;
+      const cy = h / 2 + 12;
+
+      const maxDim = Math.max(r * 2, t, l, 10);
+      const scale = Math.min(w, h) * 0.48 / maxDim;
+
+      const p = (x, y, z) => project3D(x, y, z, rotX, rotY, cx, cy, scale);
+
+      function drawPoly(pts, fill, stroke, dash) {
+        ctx.save();
+        ctx.beginPath();
+        pts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 1.8;
+          if (dash) ctx.setLineDash([4, 3]);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawSeg(a, b, color, width = 2, dash = false) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        if (dash) ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawLabel(pt, txt, color) {
+        ctx.save();
+        ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        const tw = ctx.measureText(txt).width;
+        ctx.fillRect(pt.x - 4, pt.y - 12, tw + 8, 16);
+        ctx.fillStyle = color;
+        ctx.fillText(txt, pt.x, pt.y);
+        ctx.restore();
+      }
+
+      if (m3.shape === "kubus" || m3.shape === "balok") {
+        const sx = r / 2;
+        const sy = (m3.shape === "kubus" ? r : t) / 2;
+        const sz = (m3.shape === "kubus" ? r : l) / 2;
+        const v = [
+          p(-sx, -sy, -sz), p(sx, -sy, -sz), p(sx, -sy, sz), p(-sx, -sy, sz),
+          p(-sx, sy, -sz), p(sx, sy, -sz), p(sx, sy, sz), p(-sx, sy, sz)
+        ];
+        const faces = [
+          { idx: [0,1,2,3], c: "rgba(16, 185, 129, 0.22)" },
+          { idx: [4,5,6,7], c: "rgba(16, 185, 129, 0.35)" },
+          { idx: [0,1,5,4], c: "rgba(2, 132, 199, 0.20)" },
+          { idx: [2,3,7,6], c: "rgba(2, 132, 199, 0.28)" },
+          { idx: [1,2,6,5], c: "rgba(4, 120, 87, 0.26)" },
+          { idx: [0,3,7,4], c: "rgba(4, 120, 87, 0.18)" }
+        ];
+        faces.sort((a, b) => {
+          const za = a.idx.reduce((acc, i) => acc + v[i].z, 0) / 4;
+          const zb = b.idx.reduce((acc, i) => acc + v[i].z, 0) / 4;
+          return zb - za;
+        });
+        faces.forEach((f) => drawPoly(f.idx.map((i) => v[i]), f.c, "#047857"));
+        if (m3.showCrossSection) {
+          drawSeg(v[0], v[6], "#B45309", 2.2, true);
+          drawLabel(v[6], m3.shape === "kubus" ? `s = ${r} cm` : `p=${r}, l=${l}, t=${t}`, "#0F172A");
+        }
+      } else if (m3.shape === "prisma") {
+        const halfT = t / 2;
+        const ax = -r / 2, bx = r / 2, az = -l / 2, bz = l / 2;
+        const A = p(ax, -halfT, az), B = p(bx, -halfT, az), C = p(ax, -halfT, bz);
+        const D = p(ax, halfT, az), E = p(bx, halfT, az), F = p(ax, halfT, bz);
+        drawPoly([A, B, C], "rgba(16,185,129,0.28)", "#047857");
+        drawPoly([A, B, E, D], "rgba(2,132,199,0.22)", "#047857");
+        drawPoly([B, C, F, E], "rgba(4,120,87,0.28)", "#047857");
+        drawPoly([A, C, F, D], "rgba(16,185,129,0.20)", "#047857");
+        drawPoly([D, E, F], "rgba(110,231,183,0.42)", "#047857");
+        if (m3.showCrossSection) {
+          drawLabel({ x: (A.x + B.x)/2, y: (A.y + B.y)/2 + 12 }, `a = ${r} cm`, "#0F172A");
+          drawLabel({ x: E.x + 6, y: (B.y + E.y)/2 }, `t = ${t} cm`, "#047857");
+        }
+      } else if (m3.shape === "limas") {
+        const hs = r / 2;
+        const ht = t / 2;
+        const v0 = p(-hs, -ht, -hs), v1 = p(hs, -ht, -hs), v2 = p(hs, -ht, hs), v3 = p(-hs, -ht, hs);
+        const apex = p(0, ht, 0);
+        const centerBase = p(0, -ht, 0);
+        const midSide = p(hs, -ht, 0);
+        drawPoly([v0, v1, v2, v3], "rgba(254, 243, 199, 0.65)", "#B45309");
+        drawPoly([v0, v1, apex], "rgba(245, 158, 11, 0.25)", "#B45309");
+        drawPoly([v1, v2, apex], "rgba(217, 119, 6, 0.30)", "#B45309");
+        drawPoly([v2, v3, apex], "rgba(245, 158, 11, 0.22)", "#B45309");
+        drawPoly([v3, v0, apex], "rgba(217, 119, 6, 0.18)", "#B45309");
+        if (m3.showCrossSection) {
+          drawSeg(apex, centerBase, "#0284C7", 2.5, false);
+          drawSeg(apex, midSide, "#DC2626", 2.2, true);
+          drawSeg(centerBase, midSide, "#0F172A", 1.8, true);
+          drawLabel({ x: centerBase.x + 6, y: (apex.y + centerBase.y)/2 }, `t=${t}`, "#0284C7");
+          drawLabel({ x: midSide.x + 6, y: (apex.y + midSide.y)/2 }, `t_s`, "#DC2626");
+        }
+      } else if (m3.shape === "tabung") {
+        const segs = 28;
+        const ht = t / 2;
+        const topPts = [], botPts = [];
+        for (let i = 0; i < segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          topPts.push(p(r * Math.cos(ang), ht, r * Math.sin(ang)));
+          botPts.push(p(r * Math.cos(ang), -ht, r * Math.sin(ang)));
+        }
+        drawPoly(botPts, "rgba(4, 120, 87, 0.20)", "#047857");
+        for (let i = 0; i < segs; i++) {
+          const ni = (i + 1) % segs;
+          drawPoly([botPts[i], botPts[ni], topPts[ni], topPts[i]], "rgba(2, 132, 199, 0.16)", "rgba(4,120,87,0.32)");
+        }
+        drawPoly(topPts, "rgba(16, 185, 129, 0.42)", "#047857");
+        if (m3.showCrossSection) {
+          const cTop = p(0, ht, 0), rTop = p(r, ht, 0), cBot = p(0, -ht, 0);
+          drawSeg(cTop, rTop, "#0284C7", 2.5, false);
+          drawSeg(cTop, cBot, "#047857", 2.2, true);
+          drawLabel({ x: (cTop.x + rTop.x)/2, y: cTop.y - 6 }, `r=${r} cm`, "#0284C7");
+          drawLabel({ x: cTop.x + 6, y: (cTop.y + cBot.y)/2 }, `t=${t} cm`, "#047857");
+        }
+      } else if (m3.shape === "kerucut") {
+        const segs = 28;
+        const ht = t / 2;
+        const botPts = [];
+        for (let i = 0; i < segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          botPts.push(p(r * Math.cos(ang), -ht, r * Math.sin(ang)));
+        }
+        const apex = p(0, ht, 0);
+        const cBot = p(0, -ht, 0);
+        const rBot = p(r, -ht, 0);
+        drawPoly(botPts, "rgba(2, 132, 199, 0.25)", "#0284C7");
+        for (let i = 0; i < segs; i++) {
+          const ni = (i + 1) % segs;
+          drawPoly([botPts[i], botPts[ni], apex], "rgba(14, 165, 233, 0.18)", "rgba(2,132,199,0.35)");
+        }
+        if (m3.showCrossSection) {
+          drawSeg(apex, cBot, "#047857", 2.5, false);
+          drawSeg(cBot, rBot, "#0F172A", 2.2, false);
+          drawSeg(apex, rBot, "#B45309", 2.4, true);
+          drawLabel({ x: cBot.x - 32, y: (apex.y + cBot.y)/2 }, `t=${t}`, "#047857");
+          drawLabel({ x: (cBot.x + rBot.x)/2, y: cBot.y + 14 }, `r=${r}`, "#0F172A");
+          drawLabel({ x: (apex.x + rBot.x)/2 + 6, y: (apex.y + rBot.y)/2 }, `s=${fmtNum(Math.sqrt(r*r + t*t))}`, "#B45309");
+        }
+      } else if (m3.shape === "bola") {
+        const c = p(0, 0, 0);
+        const edge = p(r, 0, 0);
+        const radPx = Math.hypot(edge.x - c.x, edge.y - c.y) || r * scale;
+        const grad = ctx.createRadialGradient(c.x - radPx * 0.3, c.y - radPx * 0.3, radPx * 0.1, c.x, c.y, radPx);
+        grad.addColorStop(0, "rgba(236, 253, 245, 0.95)");
+        grad.addColorStop(0.65, "rgba(52, 211, 153, 0.55)");
+        grad.addColorStop(1, "rgba(4, 120, 87, 0.72)");
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, radPx, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Garis lintang & bujur 3D
+        const segs = 28;
+        const eqPts = [];
+        for (let i = 0; i < segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          eqPts.push(p(r * Math.cos(ang), 0, r * Math.sin(ang)));
+        }
+        drawPoly(eqPts, null, "rgba(6, 95, 70, 0.5)", true);
+        if (m3.showCrossSection) {
+          drawSeg(c, edge, "#0F172A", 2.4, false);
+          ctx.beginPath(); ctx.arc(c.x, c.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#0F172A"; ctx.fill();
+          drawLabel({ x: (c.x + edge.x)/2, y: c.y - 8 }, `r = ${r} cm`, "#0F172A");
+        }
+      }
+    }
+
+    function drawDataChartCanvas(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const records = state.misi3.records;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+
+      if (!records.length) {
+        ctx.fillStyle = "#526375";
+        ctx.font = "600 14px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Belum ada data simulasi. Rekam minimal 3 percobaan di Misi 3.", w / 2, h / 2);
+        return;
+      }
+
+      const padL = 74, padR = 24, padT = 36, padB = 54;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const mode = state.misi4.metricChart;
+
+      const vals = records.map((rec) =>
+        mode === "volume" ? rec.volume : mode === "luas" ? rec.luasPermukaan : rec.rasioEfisiensi
+      );
+      const maxVal = Math.max(...vals, 1) * 1.15;
+
+      // Garis grid horizontal
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.font = "500 11px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#526375";
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        const vTick = maxVal * (1 - i / 4);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillText(fmtNum(vTick), padL - 8, y + 4);
+      }
+
+      // Sumbu
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.lineTo(w - padR, padT + plotH);
+      ctx.stroke();
+
+      // Judul sumbu Y
+      ctx.save();
+      ctx.font = "600 12px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#0F172A";
+      ctx.textAlign = "left";
+      const unitTitle =
+        mode === "volume"
+          ? "Volume Simulasi (cm³)"
+          : mode === "luas"
+          ? "Luas Permukaan Simulasi (cm²)"
+          : "Rasio Lp / Volume (cm⁻¹)";
+      ctx.fillText(unitTitle + " — [Data Simulasi]", padL, 20);
+      ctx.restore();
+
+      // Batang & Garis Tren
+      const barGroupW = plotW / records.length;
+      const barW = Math.min(48, barGroupW * 0.56);
+      const pts = [];
+
+      records.forEach((rec, idx) => {
+        const val = vals[idx];
+        const barH = (val / maxVal) * plotH;
+        const xCenter = padL + barGroupW * (idx + 0.5);
+        const yTop = padT + plotH - barH;
+        pts.push({ x: xCenter, y: yTop });
+
+        ctx.fillStyle = mode === "volume" ? "#0284C7" : mode === "luas" ? "#D97706" : "#047857";
+        ctx.fillRect(xCenter - barW / 2, yTop, barW, barH);
+
+        // Nilai di atas batang
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "600 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(fmtNum(val), xCenter, Math.max(padT + 10, yTop - 6));
+
+        // Label sumbu X
+        ctx.fillStyle = "#334155";
+        ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(`#${idx + 1} ${rec.shapeLabel}`, xCenter, padT + plotH + 18);
+        ctx.fillStyle = "#64748B";
+        ctx.font = "500 10px 'JetBrains Mono', monospace";
+        ctx.fillText(`r/s=${rec.r}, t=${rec.t}`, xCenter, padT + plotH + 34);
+      });
+
+      if (pts.length > 1) {
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        pts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+        pts.forEach((pt) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fill();
+          ctx.stroke();
+        });
+      }
+    }
+
+    function drawDesignPreviewCanvas(canvas, m5, calc) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = "#F4FAF6";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const baseY = h - 38;
+      const totalH = m5.designType === "tabung_kerucut" ? m5.t1 + m5.t2 : m5.designType === "tabung_bola" ? m5.t1 + m5.r : m5.t1;
+      const maxSpan = Math.max(m5.r * 2.2, totalH, 24);
+      const sc = Math.min(w * 0.55, h * 0.68) / maxSpan;
+
+      const rw = m5.r * sc;
+      const h1 = m5.t1 * sc;
+
+      if (m5.designType === "balok_saja") {
+        const pw = m5.r * sc;
+        const lw = m5.l * sc * 0.45;
+        ctx.fillStyle = "rgba(2, 132, 199, 0.24)";
+        ctx.strokeStyle = "#0284C7";
+        ctx.lineWidth = 2;
+        ctx.fillRect(cx - pw/2, baseY - h1, pw, h1);
+        ctx.strokeRect(cx - pw/2, baseY - h1, pw, h1);
+        ctx.beginPath();
+        ctx.moveTo(cx - pw/2, baseY - h1);
+        ctx.lineTo(cx - pw/2 + lw, baseY - h1 - lw*0.6);
+        ctx.lineTo(cx + pw/2 + lw, baseY - h1 - lw*0.6);
+        ctx.lineTo(cx + pw/2, baseY - h1);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(16, 185, 129, 0.3)";
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Silinder dasar
+        ctx.fillStyle = "rgba(2, 132, 199, 0.22)";
+        ctx.strokeStyle = "#047857";
+        ctx.lineWidth = 2;
+        ctx.fillRect(cx - rw, baseY - h1, rw * 2, h1);
+        ctx.strokeRect(cx - rw, baseY - h1, rw * 2, h1);
+
+        // Alas elips
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY, rw, Math.max(6, rw * 0.22), 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(4, 120, 87, 0.22)";
+        ctx.fill();
+        ctx.stroke();
+
+        if (m5.designType === "tabung_kerucut") {
+          const h2 = m5.t2 * sc;
+          ctx.beginPath();
+          ctx.moveTo(cx - rw, baseY - h1);
+          ctx.lineTo(cx, baseY - h1 - h2);
+          ctx.lineTo(cx + rw, baseY - h1);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(217, 119, 6, 0.28)";
+          ctx.fill();
+          ctx.stroke();
+        } else if (m5.designType === "tabung_bola") {
+          ctx.beginPath();
+          ctx.arc(cx, baseY - h1, rw, Math.PI, 0);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(16, 185, 129, 0.34)";
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(cx, baseY - h1, rw, Math.max(6, rw * 0.22), 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(16, 185, 129, 0.34)";
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = calc.meetsTarget ? "#047857" : "#B45309";
+      ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        calc.meetsTarget
+          ? `✓ Kapasitas ${fmtNum(calc.liter)} Liter (Memenuhi Target ≥ 15 L)`
+          : `▲ Kapasitas ${fmtNum(calc.liter)} Liter (Perbesar ukuran agar ≥ 15 L)`,
+        cx,
+        24
+      );
+    }
+
+    /* ============================================================================
+       BAGIAN 7: MODAL CUSTOM & VALIDASI TAHAP
+       ============================================================================ */
+    function showModal(title, bodyHtml, buttons) {
+      const backdrop = document.getElementById("app-modal");
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      const footer = document.getElementById("modal-footer");
+      footer.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = b.className || "btn-secondary";
+        btn.textContent = b.label;
+        btn.onclick = () => {
+          backdrop.classList.remove("open");
+          if (b.onClick) b.onClick();
+        };
+        footer.appendChild(btn);
+      });
+      backdrop.classList.add("open");
+    }
+
+    const STAGES = [
+      { id: 0, short: "Identitas", title: "Gerbang Ekspedisi Geo-Nusantara" },
+      { id: 1, short: "1. Masalah", title: "Misi 1 — Temukan Masalah" },
+      { id: 2, short: "2. Konsep", title: "Misi 2 — Pelajari Konsep" },
+      { id: 3, short: "3. Lab Maya", title: "Misi 3 — Lab Maya Geometri 3D" },
+      { id: 4, short: "4. Olah Data", title: "Misi 4 — Olah Data & Grafik" },
+      { id: 5, short: "5. Rancang", title: "Misi 5 — Rancang Solusi Rekayasa" },
+      { id: 6, short: "6. Simpulkan", title: "Misi 6 — Simpulkan & Refleksi" },
+      { id: 7, short: "7. Evaluasi", title: "Misi 7 — Evaluasi Pemahaman" },
+      { id: 8, short: "8. Rekap PDF", title: "Rekap Misi, Lencana & Unduh PDF" }
+    ];
+
+    function validateStage(stageIdx) {
+      if (stageIdx === 0) {
+        if (!state.identitas.nama.trim()) return "Mohon isi Nama Lengkap kamu terlebih dahulu.";
+        if (!state.identitas.absen.trim()) return "Mohon isi Nomor Absen kamu terlebih dahulu.";
+        return null;
+      }
+      if (stageIdx === 1) {
+        if (state.misi1.pertanyaan.trim().length < 8) return "Tuliskan minimal 1 pertanyaan penyelidikan (minimal 8 karakter).";
+        if (state.misi1.dugaan.trim().length < 8) return "Tuliskan dugaan awal (hipotesis) kamu tentang bentuk yang paling efisien.";
+        return null;
+      }
+      if (stageIdx === 2) {
+        const allAnswered = CONFIG.kuisKonsep.every((q) => state.misi2.kuisBenar[q.id] === true);
+        if (!allAnswered) return "Jawab kedua mini-kuis konsep dengan benar terlebih dahulu (gunakan petunjuk bila perlu).";
+        if (!state.misi2.urutanBenar) return "Selesaikan tantangan pengurutan rasio volume 1 : 2 : 3 di bagian bawah Misi 2.";
+        return null;
+      }
+      if (stageIdx === 3) {
+        if (state.misi3.records.length < 3) return `Kamu baru merekam ${state.misi3.records.length} percobaan. Rekam minimal 3 data percobaan ke tabel!`;
+        if (!state.misi3.varBebas.trim() || !state.misi3.varTerikat.trim() || !state.misi3.varKontrol.trim()) {
+          return "Lengkapi isian Variabel Bebas, Variabel Terikat, dan Variabel Kontrol.";
+        }
+        return null;
+      }
+      if (stageIdx === 4) {
+        if (state.misi4.polaInterpretasi.trim().length < 10) return "Tuliskan interpretasi pola dari grafik data simulasi kamu (minimal 10 karakter).";
+        return null;
+      }
+      if (stageIdx === 5) {
+        if (state.misi5.alasanDesain.trim().length < 10 || state.misi5.prediksiManfaat.trim().length < 10) {
+          return "Lengkapi alasan pemilihan desain dan prediksi efisiensi/manfaat rancangan tangki kamu.";
+        }
+        return null;
+      }
+      if (stageIdx === 6) {
+        if (!state.misi6.statusHipotesis || state.misi6.kesimpulan.trim().length < 10 || state.misi6.kaitanSehariHari.trim().length < 6 || state.misi6.refleksiDiri.trim().length < 6) {
+          return "Lengkapi kesimpulan hipotesis, contoh penerapan sehari-hari, dan refleksi diri.";
+        }
+        return null;
+      }
+      if (stageIdx === 7) {
+        if (!state.misi7.submitted) return "Klik tombol 'Periksa Jawaban Evaluasi' untuk menghitung skor akhir sebelum menuju Rekap PDF.";
+        return null;
+      }
+      return null;
+    }
+
+    function awardBadge(badgeId, pointsToAdd) {
+      if (!state.badges.includes(badgeId)) {
+        state.badges.push(badgeId);
+        state.points += pointsToAdd;
+      }
+    }
+
+    function goToNextStage() {
+      const err = validateStage(state.currentStage);
+      if (err) {
+        playChime("warn");
+        const errBox = document.getElementById("stage-validation-msg");
+        if (errBox) {
+          errBox.className = "alert-box alert-err";
+          errBox.innerHTML = `<strong>Perhatian:</strong> <span>${err}</span>`;
+          errBox.classList.remove("hidden");
+          errBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+      awardBadge("misi_" + state.currentStage, 20);
+      playChime("success");
+      if (state.currentStage < 8) {
+        state.currentStage += 1;
+        if (state.currentStage > state.maxUnlockedStage) {
+          state.maxUnlockedStage = state.currentStage;
+        }
+        if (state.currentStage === 8) launchConfetti();
+      }
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToStage(idx) {
+      if (idx <= state.maxUnlockedStage) {
+        playChime("click");
+        state.currentStage = idx;
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* ============================================================================
+       BAGIAN 8: RENDERER TIAP TAHAP MISI
+       ============================================================================ */
+    function renderStepper() {
+      const list = document.getElementById("stepper-list");
+      list.innerHTML = STAGES.map((st) => {
+        const isActive = state.currentStage === st.id;
+        const isDone = st.id < state.maxUnlockedStage || state.badges.includes("misi_" + st.id);
+        const isLocked = st.id > state.maxUnlockedStage;
+        return `
+          <button
+            type="button"
+            class="step-btn ${isActive ? "active" : ""} ${isDone ? "done" : ""}"
+            ${isLocked ? "disabled" : ""}
+            onclick="goToStage(${st.id})"
+            aria-current="${isActive ? "step" : "false"}">
+            <span class="step-num">${isDone && !isActive ? "✓ " : ""}Tahap ${st.id}</span>
+            <span class="step-name">${st.short}</span>
+          </button>
+        `;
+      }).join("");
+
+      const completedCount = state.badges.length;
+      const pct = Math.min(100, Math.round((completedCount / 8) * 100));
+      document.getElementById("top-progress-fill").style.width = pct + "%";
+      document.getElementById("top-progress-text").textContent = `${Math.min(8, completedCount)} / 8 Misi`;
+      const stars = Math.floor(state.points / 35);
+      document.getElementById("meta-score").textContent = `Poin: ${state.points} · ★ ${stars}`;
+    }
+
+    function renderApp() {
+      document.documentElement.setAttribute("data-font-size", state.fontSize);
+      document.getElementById("font-label").textContent =
+        state.fontSize === "normal" ? "Normal" : state.fontSize === "large" ? "Besar" : "Ekstra";
+      document.getElementById("sound-icon").textContent = state.soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-label").textContent = state.soundEnabled ? "Suara" : "Bisu";
+
+      renderStepper();
+      const container = document.getElementById("stage-container");
+      const s = state.currentStage;
+
+      if (s === 0) container.innerHTML = renderStage0();
+      else if (s === 1) container.innerHTML = renderStage1();
+      else if (s === 2) container.innerHTML = renderStage2();
+      else if (s === 3) container.innerHTML = renderStage3();
+      else if (s === 4) container.innerHTML = renderStage4();
+      else if (s === 5) container.innerHTML = renderStage5();
+      else if (s === 6) container.innerHTML = renderStage6();
+      else if (s === 7) container.innerHTML = renderStage7();
+      else container.innerHTML = renderStage8();
+
+      bindStageEvents(s);
+    }
+
+    function renderStage0() {
+      const tpHtml = CONFIG.tujuanPembelajaran
+        .map((tp, i) => `<li style="margin-bottom:6px;"><strong>TP ${i + 1}:</strong> ${tp}</li>`)
+        .join("");
+
+      return `
+        <div class="stage-kicker">${CONFIG.identitas.sekolah} · ${CONFIG.identitas.mapel} · ${CONFIG.identitas.kelasFase}</div>
+        <h1 class="stage-title">Selamat Datang di Ekspedisi Geo-Nusantara</h1>
+        <p class="stage-lead">${CONFIG.identitas.misiBesar}</p>
+
+        <div class="mascot-bar">
+          ${mascotSVG()}
+          <div>
+            <div class="mascot-speaker">${CONFIG.identitas.maskotNama}</div>
+            <p class="mascot-text">Halo Penjelajah Muda ${CONFIG.identitas.sekolah}! Sebelum membuka Lab Maya 3D, lengkapi kartu identitas tim kamu terlebih dahulu. Seluruh jawaban akan tersimpan otomatis dan bisa diunduh menjadi laporan PDF di akhir misi.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="surface-panel">
+            <h2 style="margin:0 0 12px 0; font-size:1.1rem;">Identitas Penjelajah</h2>
+            <div class="field-group">
+              <label class="field-label" for="inp-nama">Nama Lengkap Siswa *</label>
+              <input id="inp-nama" class="input-ctrl" type="text" placeholder="Contoh: Aulia Rahmawati" value="${escapeHtml(state.identitas.nama)}" />
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="inp-kelas">Kelas *</label>
+                <select id="inp-kelas" class="select-ctrl">
+                  ${["IX-A","IX-B","IX-C","IX-D","IX-E","IX-F","IX-G","IX-H"].map(k => `<option value="${k}" ${state.identitas.kelas === k ? "selected" : ""}>${k}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-absen">Nomor Absen *</label>
+                <input id="inp-absen" class="input-ctrl" type="number" min="1" max="45" placeholder="Misal: 12" value="${escapeHtml(state.identitas.absen)}" />
+              </div>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label">Tanggal Pelaksanaan</label>
+              <div class="input-ctrl" style="background:var(--bg-muted);">${escapeHtml(state.identitas.tanggal)}</div>
+            </div>
+          </div>
+
+          <div class="surface-panel">
+            <h2 style="margin:0 0 10px 0; font-size:1.1rem;">Tujuan Pembelajaran & Rute Misi</h2>
+            <ul style="padding-left:20px; margin:0 0 14px 0; color:var(--text-secondary);">
+              ${tpHtml}
+            </ul>
+            <div class="alert-box alert-info" style="margin-top:0;">
+              <span>ℹ️</span>
+              <span><strong>Alokasi Waktu:</strong> ${CONFIG.identitas.durasi}. Kamu dapat berpindah tahap setelah mengisi bagian wajib pada tiap misi.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <span style="color:var(--text-muted); font-size:0.9rem;">Progress otomatis tersimpan di perangkat ini.</span>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Mulai Ekspedisi (Ke Misi 1) →</button>
+        </div>
+      `;
+    }
+
+    function renderStage1() {
+      return `
+        <div class="stage-kicker">Misi 1 dari 7 · Orientasi Masalah Kontekstual (STEM)</div>
+        <h1 class="stage-title">Tantangan Tangki Panen Air Hujan Taman Riset</h1>
+        <p class="stage-lead">Di halaman hijau SMPN 4 Jember, sekolah ingin memasang wadah penampung air hujan untuk menyiram kebun hidroponik secara otomatis.</p>
+
+        <div class="mascot-bar">
+          ${mascotSVG()}
+          <div>
+            <div class="mascot-speaker">${CONFIG.identitas.maskotNama}</div>
+            <p class="mascot-text">Panitia punya anggaran bahan pelat ramah lingkungan yang terbatas! Kita perlu bentuk bangun ruang yang mampu menampung volume air besar, tetapi luas permukaan kulit bahannya sehemat mungkin. Menurut intuisimu, mana yang paling menjanjikan?</p>
+          </div>
+        </div>
+
+        <div class="surface-panel" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 8px 0; font-size:1.05rem;">Fenomena Pemantik</h2>
+          <p style="margin:0; color:var(--text-secondary);">
+            Bayangkan kamu diberi selembar pelat tahan air dengan luas sama, lalu harus membentuknya menjadi wadah tertutup berbentuk <strong>Kubus</strong>, <strong>Tabung</strong>, <strong>Kerucut</strong>, atau <strong>Bola</strong>. Selain itu, saat jari-jari wadah diperbesar dua kali lipat, apakah volumenya ikut naik dua kali lipat saja atau jauh lebih besar?
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m1-bentuk">1. Pilihan Dugaan Awal Bentuk Paling Hemat Bahan per Liter:</label>
+          <select id="m1-bentuk" class="select-ctrl">
+            <option value="kubus" ${state.misi1.bentukDugaan === "kubus" ? "selected" : ""}>Kubus (Sisi Datar)</option>
+            <option value="tabung" ${state.misi1.bentukDugaan === "tabung" ? "selected" : ""}>Tabung (Sisi Lengkung)</option>
+            <option value="kerucut" ${state.misi1.bentukDugaan === "kerucut" ? "selected" : ""}>Kerucut (Sisi Lengkung Meruncing)</option>
+            <option value="bola" ${state.misi1.bentukDugaan === "bola" ? "selected" : ""}>Bola (Sisi Lengkung Penuh)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m1-pertanyaan">2. Pertanyaan Penyelidikan Kamu *</label>
+          <textarea id="m1-pertanyaan" class="textarea-ctrl" placeholder="Contoh: Bagaimana pengaruh perubahan jari-jari terhadap kenaikan volume dibanding luas permukaannya?">${escapeHtml(state.misi1.pertanyaan)}</textarea>
+          <span class="field-hint">Rumuskan minimal 1 pertanyaan ilmiah yang ingin kamu buktikan di Lab Maya nanti.</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m1-dugaan">3. Dugaan Awal (Hipotesis) Kamu *</label>
+          <textarea id="m1-dugaan" class="textarea-ctrl" placeholder="Contoh: Saya menduga bentuk sisi lengkung lebih hemat bahan dan memperbesar jari-jari akan menaikkan volume lebih cepat daripada menambah tinggi.">${escapeHtml(state.misi1.dugaan)}</textarea>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(0)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut ke Misi 2 →</button>
+        </div>
+      `;
+    }
+
+    function renderStage2() {
+      const activeId = state.misi2.activeTab || "tabung";
+      const info = CONFIG.shapesCatalog[activeId];
+      const tabKeys = ["kubus", "balok", "prisma", "limas", "tabung", "kerucut", "bola"];
+
+      const kuisHtml = CONFIG.kuisKonsep.map((q, idx) => {
+        const chosen = state.misi2.kuisJawab[q.id];
+        const isCorrect = state.misi2.kuisBenar[q.id] === true;
+        return `
+          <div class="quiz-item">
+            <div style="font-weight:700; margin-bottom:6px;">Cek Konsep ${idx + 1}: ${q.tanya}</div>
+            ${q.opsi.map((op, oIdx) => {
+              let cls = "opt-btn";
+              if (chosen === oIdx) cls += isCorrect && oIdx === q.benar ? " correct" : oIdx !== q.benar ? " wrong" : " selected";
+              return `<button type="button" class="${cls}" onclick="answerConceptQuiz('${q.id}', ${oIdx})"><span>${String.fromCharCode(65 + oIdx)}.</span><span>${op}</span></button>`;
+            }).join("")}
+            ${chosen !== undefined ? `
+              <div class="alert-box ${isCorrect ? "alert-ok" : "alert-warn"}">
+                <span>${isCorrect ? "✅" : "💡"}</span>
+                <span>${isCorrect ? q.penjelasan : `<strong>Petunjuk:</strong> ${q.hint1} ${chosen !== q.benar ? "<br/><em>Petunjuk lanjutan:</em> " + q.hint2 : ""}`}</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const orderLabels = {
+        kerucut: "Kerucut (r, tinggi t = 2r)",
+        tabung: "Tabung (r, tinggi t = 2r)",
+        bola: "Bola Utuh (jari-jari r)"
+      };
+
+      return `
+        <div class="stage-kicker">Misi 2 dari 7 · Eksplorasi Konsep & Anti-Miskonsepsi</div>
+        <h1 class="stage-title">Bedah Anatomi Bangun Ruang Sisi Datar & Lengkung</h1>
+        <p class="stage-lead">Pilih tiap bangun ruang di bawah ini untuk membandingkan unsur, rumus luas permukaan, volume, serta jebakan miskonsepsi yang sering terjadi.</p>
+
+        <div class="seg-tabs" role="tablist" aria-label="Pilih bangun ruang">
+          ${tabKeys.map((k) => `
+            <button type="button" role="tab" aria-selected="${activeId === k}" class="seg-tab ${activeId === k ? "active" : ""}" onclick="selectConceptTab('${k}')">
+              ${CONFIG.shapesCatalog[k].nama}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <div class="surface-panel" style="display:flex; flex-direction:column; justify-content:center;">
+            ${renderConceptSVG(activeId)}
+            <div style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+              Kategori: <strong>${info.kategori}</strong>
+            </div>
+          </div>
+          <div class="surface-panel">
+            <h2 style="margin:0 0 6px 0; font-size:1.15rem;">${info.nama}</h2>
+            <p style="margin:0 0 10px 0; color:var(--text-secondary);">${info.deskripsi}</p>
+            <div class="formula-box">
+              <div><strong>Luas Permukaan:</strong> ${info.rumusLp}</div>
+              <div style="margin-top:4px;"><strong>Volume:</strong> ${info.rumusV}</div>
+            </div>
+            <div class="alert-box alert-warn">
+              <span>⚠️</span>
+              <span><strong>Anti-Miskonsepsi:</strong> ${info.miskonsepsi}</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.1rem; margin:0 0 10px 0;">Aktivitas Cek Pemahaman Wajib</h2>
+        ${kuisHtml}
+
+        <div class="quiz-item">
+          <div style="font-weight:700; margin-bottom:6px;">Tantangan Pengurutan: Urutkan dari Volume TERKECIL hingga TERBESAR (jika r sama dan tinggi t = 2r)!</div>
+          <p style="margin:0 0 10px 0; font-size:0.9rem; color:var(--text-muted);">Gunakan tombol Naik/Turun untuk menyusun urutan yang benar (Prinsip Archimedes 1 : 2 : 3).</p>
+          ${state.misi2.urutanId.map((item, idx) => `
+            <div class="order-item">
+              <span><strong>${idx + 1}.</strong> ${orderLabels[item]}</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-icon" ${idx === 0 ? "disabled" : ""} onclick="moveOrderItem(${idx}, -1)" aria-label="Geser naik">↑</button>
+                <button type="button" class="btn-icon" ${idx === 2 ? "disabled" : ""} onclick="moveOrderItem(${idx}, 1)" aria-label="Geser turun">↓</button>
+              </div>
+            </div>
+          `).join("")}
+          <button type="button" class="btn-secondary" style="margin-top:8px;" onclick="checkOrderChallenge()">Periksa Urutan Volume</button>
+          ${state.misi2.urutanChecked ? `
+            <div class="alert-box ${state.misi2.urutanBenar ? "alert-ok" : "alert-warn"}">
+              <span>${state.misi2.urutanBenar ? "✅" : "💡"}</span>
+              <span>${state.misi2.urutanBenar
+                ? "Tepat sekali! Saat t = 2r: V_kerucut = (2/3)πr³, V_bola = (4/3)πr³, V_tabung = (6/3)πr³ → perbandingan 1 : 2 : 3."
+                : "Belum tepat. Petunjuk: Volume Kerucut = ⅓ dari Tabung, sedangkan Bola berada tepat di tengah-tengahnya (2/3 dari Tabung)."}</span>
+            </div>
+          ` : ""}
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(1)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut ke Lab Maya 3D →</button>
+        </div>
+      `;
+    }
+
+    function renderStage3() {
+      const m3 = state.misi3;
+      const calc = computeGeometry(m3.shape, m3.dimR, m3.dimT, m3.dimL);
+      const shapeOpts = Object.values(CONFIG.shapesCatalog);
+      const showT = m3.shape !== "kubus" && m3.shape !== "bola";
+      const showL = m3.shape === "balok" || m3.shape === "prisma";
+      const labelL = m3.shape === "balok" ? "Lebar Balok (l)" : "Tinggi Segitiga Alas (b)";
+
+      return `
+        <div class="stage-kicker">Misi 3 dari 7 · Lab Maya Geometri 3D Interaktif</div>
+        <h1 class="stage-title">Eksperimen Perubahan Dimensi Bangun Ruang</h1>
+        <p class="stage-lead">Ubah bangun ruang dan geser pengatur dimensi untuk mengamati perubahan Luas Permukaan, Volume, serta Rasio Efisiensi. Rekam minimal <strong>3 percobaan</strong> ke tabel data simulasi.</p>
+
+        <div class="alert-box alert-info" style="margin-bottom:18px;">
+          <span>🔬</span>
+          <span><strong>Asumsi Simulasi:</strong> ${CONFIG.asumsiSimulasi[0]} ${CONFIG.asumsiSimulasi[1]}</span>
+        </div>
+
+        <div class="grid-lab">
+          <div>
+            <div class="canvas-stage">
+              <canvas id="lab-3d-canvas" width="600" height="390" aria-label="Kanvas simulasi 3D bangun ruang"></canvas>
+              <div class="canvas-caption">
+                <span>Seret pada kanvas untuk memutar sudut pandang 3D</span>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                  <input type="checkbox" id="chk-cross" ${m3.showCrossSection ? "checked" : ""} />
+                  Tampilkan Garis Unsur (r, t, s)
+                </label>
+              </div>
+            </div>
+
+            <div class="formula-box" style="margin-top:12px;">
+              <div><strong>Persamaan Eksak / Hitung:</strong></div>
+              <div>Luas Permukaan: ${calc.piFormulaLp}</div>
+              <div>Volume: ${calc.piFormulaV}</div>
+            </div>
+          </div>
+
+          <div class="surface-panel">
+            <div class="field-group">
+              <label class="field-label" for="lab-shape">Pilih Bangun Ruang</label>
+              <select id="lab-shape" class="select-ctrl">
+                ${shapeOpts.map((s) => `<option value="${s.id}" ${m3.shape === s.id ? "selected" : ""}>${s.nama} (${s.kategori})</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="sld-r">${calc.labelR}</label>
+                <span id="val-r" class="slider-val tabular-nums">${m3.dimR} cm</span>
+              </div>
+              <input id="sld-r" type="range" min="${CONFIG.rentangDimensi.minR}" max="${CONFIG.rentangDimensi.maxR}" step="${CONFIG.rentangDimensi.step}" value="${m3.dimR}" />
+            </div>
+
+            ${showT ? `
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sld-t">${calc.labelT}</label>
+                  <span id="val-t" class="slider-val tabular-nums">${m3.dimT} cm</span>
+                </div>
+                <input id="sld-t" type="range" min="${CONFIG.rentangDimensi.minT}" max="${CONFIG.rentangDimensi.maxT}" step="${CONFIG.rentangDimensi.step}" value="${m3.dimT}" />
+              </div>
+            ` : ""}
+
+            ${showL ? `
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sld-l">${labelL}</label>
+                  <span id="val-l" class="slider-val tabular-nums">${m3.dimL} cm</span>
+                </div>
+                <input id="sld-l" type="range" min="${CONFIG.rentangDimensi.minR}" max="${CONFIG.rentangDimensi.maxR}" step="${CONFIG.rentangDimensi.step}" value="${m3.dimL}" />
+              </div>
+            ` : ""}
+
+            <div class="metric-grid" id="lab-metrics">
+              <div class="metric-cell">
+                <div class="metric-label">Luas Permukaan (Lp)</div>
+                <div class="metric-num tabular-nums" id="met-lp">${fmtNum(calc.luasPermukaan)} cm²</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">Volume (V)</div>
+                <div class="metric-num tabular-nums" id="met-v">${fmtNum(calc.volume)} cm³</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">${calc.labelMiring}</div>
+                <div class="metric-num tabular-nums" id="met-s">${fmtNum(calc.sMiring)} cm</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">Rasio Lp / V (Efisiensi)</div>
+                <div class="metric-num tabular-nums" id="met-ef">${fmtNum(calc.rasioEfisiensi)} cm⁻¹</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-amber" style="width:100%;" onclick="recordLabExperiment()">
+              + Rekam Data ke Tabel (${m3.records.length}/3 minimum)
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Bangun Ruang</th>
+                <th>Dimensi (cm)</th>
+                <th>${calc.labelMiring.split(" ")[0]} / Unsur (cm)</th>
+                <th>Luas Permukaan (cm²)</th>
+                <th>Volume (cm³)</th>
+                <th>Rasio Lp/V (cm⁻¹)</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${m3.records.length === 0 ? `
+                <tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:18px;">Belum ada data simulasi terekam. Atur slider lalu tekan "Rekam Data ke Tabel".</td></tr>
+              ` : m3.records.map((rec, i) => `
+                <tr>
+                  <td class="tabular-nums">${i + 1}</td>
+                  <td>${rec.shapeLabel}</td>
+                  <td class="tabular-nums">r/s=${rec.r}, t=${rec.t}${rec.l ? ", l=" + rec.l : ""}</td>
+                  <td class="tabular-nums">${fmtNum(rec.sMiring)}</td>
+                  <td class="tabular-nums">${fmtNum(rec.luasPermukaan)}</td>
+                  <td class="tabular-nums">${fmtNum(rec.volume)}</td>
+                  <td class="tabular-nums">${fmtNum(rec.rasioEfisiensi)}</td>
+                  <td><button type="button" class="btn-icon" style="min-height:32px;padding:4px 8px;" onclick="deleteLabRecord(${i})">Hapus</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">Catatan: Nilai di atas adalah <strong>data simulasi</strong> berdasarkan model geometris ideal.</div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="field-group">
+            <label class="field-label" for="m3-vb">Variabel Bebas (yang kamu ubah-ubah) *</label>
+            <input id="m3-vb" class="input-ctrl" type="text" placeholder="Misal: Jari-jari (r) dan jenis bangun ruang" value="${escapeHtml(m3.varBebas)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-vt">Variabel Terikat (yang diukur hasilnya) *</label>
+            <input id="m3-vt" class="input-ctrl" type="text" placeholder="Misal: Luas Permukaan (cm²) dan Volume (cm³)" value="${escapeHtml(m3.varTerikat)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-vk">Variabel Kontrol (yang dibuat tetap) *</label>
+            <input id="m3-vk" class="input-ctrl" type="text" placeholder="Misal: Tinggi wadah dibuat tetap 10 cm saat menguji r" value="${escapeHtml(m3.varKontrol)}" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m3-cat">Catatan Pengamatan (Opsional)</label>
+            <input id="m3-cat" class="input-ctrl" type="text" placeholder="Temuan menarik saat menggeser slider" value="${escapeHtml(m3.catatanLab)}" />
+          </div>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(2)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut Olah Data →</button>
+        </div>
+      `;
+    }
+
+    function renderStage4() {
+      const recs = state.misi3.records;
+      const maxVol = recs.length ? Math.max(...recs.map((r) => r.volume)) : 0;
+      const minRatio = recs.length ? Math.min(...recs.map((r) => r.rasioEfisiensi)) : 0;
+      const bestRec = recs.find((r) => r.rasioEfisiensi === minRatio);
+
+      return `
+        <div class="stage-kicker">Misi 4 dari 7 · Analisis Matematis & Grafik Otomatis</div>
+        <h1 class="stage-title">Membaca Pola Data Simulasi</h1>
+        <p class="stage-lead">Grafik di bawah dibuat otomatis dari ${recs.length} data simulasi yang kamu rekam di Misi 3. Bandingkan pertumbuhan Volume, Luas Permukaan, dan Rasio Efisiensi.</p>
+
+        <div class="seg-tabs">
+          <button type="button" class="seg-tab ${state.misi4.metricChart === "volume" ? "active" : ""}" onclick="setChartMetric('volume')">Volume (cm³)</button>
+          <button type="button" class="seg-tab ${state.misi4.metricChart === "luas" ? "active" : ""}" onclick="setChartMetric('luas')">Luas Permukaan (cm²)</button>
+          <button type="button" class="seg-tab ${state.misi4.metricChart === "rasio" ? "active" : ""}" onclick="setChartMetric('rasio')">Rasio Lp / Volume (cm⁻¹)</button>
+        </div>
+
+        <div class="canvas-stage" style="margin-bottom:18px;">
+          <canvas id="data-chart-canvas" width="760" height="320" aria-label="Grafik data simulasi bangun ruang"></canvas>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="surface-panel">
+            <div style="font-size:0.85rem; color:var(--text-muted);">Volume Terbesar Tercatat</div>
+            <div style="font-size:1.35rem; font-weight:700;" class="tabular-nums">${fmtNum(maxVol)} cm³ (${fmtNum(maxVol / 1000)} L)</div>
+          </div>
+          <div class="surface-panel">
+            <div style="font-size:0.85rem; color:var(--text-muted);">Paling Hemat Bahan (Rasio Lp/V Terkecil)</div>
+            <div style="font-size:1.15rem; font-weight:700; color:var(--accent-emerald);">
+              ${bestRec ? `${bestRec.shapeLabel} (${fmtNum(bestRec.rasioEfisiensi)} cm⁻¹)` : "-"}
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m4-pola">Interpretasi Pola Data Kamu *</label>
+          <textarea id="m4-pola" class="textarea-ctrl" placeholder="Jelaskan pola yang terlihat pada grafik: bangun atau ukuran mana yang menghasilkan volume terbesar? Mengapa rasio Lp/V mengecil saat ukuran diperbesar?">${escapeHtml(state.misi4.polaInterpretasi)}</textarea>
+          <span class="field-hint">Tip: Semakin kecil rasio Lp/V, semakin hemat bahan pelapis yang dibutuhkan untuk setiap 1 cm³ air!</span>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(3)">← Kembali ke Lab</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut Merancang Solusi →</button>
+        </div>
+      `;
+    }
+
+    function renderStage5() {
+      const m5 = state.misi5;
+      const calc = computeDesignSolution(m5);
+
+      return `
+        <div class="stage-kicker">Misi 5 dari 7 · Rekayasa Teknologi (Engineering Design)</div>
+        <h1 class="stage-title">Rancang Tangki Konservasi Air Hujan SMPN 4 Jember</h1>
+        <p class="stage-lead">Rancanglah wadah penampung air hujan untuk kebun hidroponik sekolah. Target: <strong>Volume ≥ 15.000 cm³ (15 Liter)</strong> dengan luas bahan pelapis serendah mungkin.</p>
+
+        <div class="grid-lab">
+          <div class="canvas-stage">
+            <canvas id="design-canvas" width="540" height="330" aria-label="Pratinjau desain tangki air hujan"></canvas>
+            <div class="canvas-caption">
+              <span>${calc.rumusRingkas}</span>
+            </div>
+          </div>
+
+          <div class="surface-panel">
+            <div class="field-group">
+              <label class="field-label" for="m5-type">Pilih Model Desain Wadah</label>
+              <select id="m5-type" class="select-ctrl">
+                <option value="tabung_kerucut" ${m5.designType === "tabung_kerucut" ? "selected" : ""}>Gabungan Tabung + Atap Kerucut (Anti Air Menggenang)</option>
+                <option value="tabung_bola" ${m5.designType === "tabung_bola" ? "selected" : ""}>Gabungan Tabung + Kubah Setengah Bola</option>
+                <option value="tabung_saja" ${m5.designType === "tabung_saja" ? "selected" : ""}>Tangki Tabung Tertutup Tunggal</option>
+                <option value="balok_saja" ${m5.designType === "balok_saja" ? "selected" : ""}>Bak Balok Tertutup Tunggal</option>
+              </select>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="m5-r">${m5.designType === "balok_saja" ? "Panjang (p)" : "Jari-jari (r)"}</label>
+                <span id="m5-vr" class="slider-val tabular-nums">${m5.r} cm</span>
+              </div>
+              <input id="m5-r" type="range" min="8" max="25" step="1" value="${m5.r}" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="m5-t1">${m5.designType === "balok_saja" ? "Tinggi Balok (t)" : "Tinggi Tabung (t₁)"}</label>
+                <span id="m5-vt1" class="slider-val tabular-nums">${m5.t1} cm</span>
+              </div>
+              <input id="m5-t1" type="range" min="10" max="45" step="1" value="${m5.t1}" />
+            </div>
+
+            ${m5.designType === "tabung_kerucut" ? `
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="m5-t2">Tinggi Atap Kerucut (t₂)</label>
+                  <span id="m5-vt2" class="slider-val tabular-nums">${m5.t2} cm</span>
+                </div>
+                <input id="m5-t2" type="range" min="4" max="20" step="1" value="${m5.t2}" />
+              </div>
+            ` : ""}
+
+            ${m5.designType === "balok_saja" ? `
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="m5-l">Lebar Balok (l)</label>
+                  <span id="m5-vl" class="slider-val tabular-nums">${m5.l} cm</span>
+                </div>
+                <input id="m5-l" type="range" min="8" max="25" step="1" value="${m5.l}" />
+              </div>
+            ` : ""}
+
+            <div class="metric-grid">
+              <div class="metric-cell">
+                <div class="metric-label">Volume Total</div>
+                <div id="m5-vol" class="metric-num tabular-nums">${fmtNum(calc.volume)} cm³</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">Luas Bahan Pelapis</div>
+                <div id="m5-luas" class="metric-num tabular-nums">${fmtNum(calc.luasBahan)} cm²</div>
+              </div>
+            </div>
+            <div class="alert-box ${calc.meetsTarget ? "alert-ok" : "alert-warn"}" id="m5-status">
+              <span>${calc.meetsTarget ? "✅" : "⚠️"}</span>
+              <span>Efisiensi bahan: <strong class="tabular-nums">${fmtNum(calc.bahanPerLiter)} cm²/Liter</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="field-group">
+            <label class="field-label" for="m5-alasan">1. Alasan Pemilihan Desain & Bentuk Gabungan *</label>
+            <textarea id="m5-alasan" class="textarea-ctrl" placeholder="Mengapa kamu memilih bentuk gabungan/tunggal dan ukuran tersebut?">${escapeHtml(m5.alasanDesain)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m5-pred">2. Prediksi Keunggulan Desain di Lapangan *</label>
+            <textarea id="m5-pred" class="textarea-ctrl" placeholder="Apa dampak bentuk pilihanmu terhadap kekuatan atap, penghematan bahan, dan kapasitas air?">${escapeHtml(m5.prediksiManfaat)}</textarea>
+          </div>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(4)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut Simpulkan →</button>
+        </div>
+      `;
+    }
+
+    function renderStage6() {
+      return `
+        <div class="stage-kicker">Misi 6 dari 7 · Kesimpulan & Refleksi Pembelajaran</div>
+        <h1 class="stage-title">Simpulkan Hasil Penyelidikanmu</h1>
+        <p class="stage-lead">Bandingkan hasil eksperimen di Lab Maya dengan dugaan awalmu pada Misi 1.</p>
+
+        <div class="surface-panel" style="margin-bottom:18px;">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Dugaan Awal Kamu (Misi 1):</div>
+          <div style="font-weight:600; margin-top:4px;">"${escapeHtml(state.misi1.dugaan)}"</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m6-status">1. Apakah hipotesis awalmu terbukti? *</label>
+          <select id="m6-status" class="select-ctrl">
+            <option value="">-- Pilih status hipotesis --</option>
+            <option value="Terbukti Sepenuhnya" ${state.misi6.statusHipotesis === "Terbukti Sepenuhnya" ? "selected" : ""}>Ya, dugaan awal saya terbukti sepenuhnya</option>
+            <option value="Terbukti Sebagian" ${state.misi6.statusHipotesis === "Terbukti Sebagian" ? "selected" : ""}>Terbukti sebagian, ada temuan baru setelah simulasi</option>
+            <option value="Perlu Direvisi" ${state.misi6.statusHipotesis === "Perlu Direvisi" ? "selected" : ""}>Tidak sesuai dugaan awal, hasil lab memberi pemahaman baru</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="m6-kes">2. Kesimpulan Utama tentang Bangun Ruang Sisi Datar & Lengkung *</label>
+          <textarea id="m6-kes" class="textarea-ctrl" placeholder="Tuliskan rangkuman konsep terpenting yang kamu temukan (misal: perbedaan fungsi t dan s pada kerucut, pengaruh r²/r³ terhadap volume, dan bentuk hemat bahan).">${escapeHtml(state.misi6.kesimpulan)}</textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="m6-hari">3. Contoh Penerapan di Lingkungan Rumah/Sekolah *</label>
+            <textarea id="m6-hari" class="textarea-ctrl" placeholder="Misal: tandon air silinder, tumpeng kerucut, kubah masjid setengah bola, kotak kemasan balok.">${escapeHtml(state.misi6.kaitanSehariHari)}</textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="m6-ref">4. Refleksi Diri (Bagian mana yang paling menantang?) *</label>
+            <textarea id="m6-ref" class="textarea-ctrl" placeholder="Ceritakan hal yang paling kamu kuasai dan yang masih ingin dipelajari lagi.">${escapeHtml(state.misi6.refleksiDiri)}</textarea>
+          </div>
+        </div>
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(5)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lanjut ke Evaluasi Akhir →</button>
+        </div>
+      `;
+    }
+
+    function renderStage7() {
+      const m7 = state.misi7;
+      const soalHtml = CONFIG.evaluasiSoal.map((q, idx) => {
+        const chosen = m7.answers[q.id];
+        return `
+          <div class="quiz-item">
+            <div style="font-weight:700; margin-bottom:6px;">Soal ${idx + 1}. ${q.tanya}</div>
+            ${q.opsi.map((op, oIdx) => {
+              let cls = "opt-btn";
+              if (m7.submitted) {
+                if (oIdx === q.benar) cls += " correct";
+                else if (chosen === oIdx) cls += " wrong";
+              } else if (chosen === oIdx) {
+                cls += " selected";
+              }
+              return `<button type="button" class="${cls}" ${m7.submitted ? "disabled" : ""} onclick="selectEvalOption('${q.id}', ${oIdx})"><span>${String.fromCharCode(65 + oIdx)}.</span><span>${op}</span></button>`;
+            }).join("")}
+            ${m7.submitted ? `
+              <div class="alert-box ${chosen === q.benar ? "alert-ok" : "alert-warn"}">
+                <span>${chosen === q.benar ? "✅" : "📘"}</span>
+                <span><strong>${chosen === q.benar ? "Benar!" : "Pembahasan:"}</strong> ${q.penjelasan}</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="stage-kicker">Misi 7 dari 7 · Evaluasi Formatif Otomatis</div>
+        <h1 class="stage-title">Uji Pemahaman Penjelajah Geo-Nusantara</h1>
+        <p class="stage-lead">Jawab ke-5 soal berikut dengan cermat, lalu tekan "Periksa Jawaban Evaluasi" untuk mendapatkan skor dan pembahasan lengkap.</p>
+
+        ${soalHtml}
+
+        ${m7.submitted ? `
+          <div class="alert-box alert-info" style="margin-bottom:14px;">
+            <span>🏆</span>
+            <span><strong>Skor Evaluasi Kamu: <span class="tabular-nums">${m7.score} / 100</span></strong> (${Math.round((m7.score / 100) * CONFIG.evaluasiSoal.length)} dari ${CONFIG.evaluasiSoal.length} soal benar).</span>
+          </div>
+        ` : `
+          <button type="button" class="btn-amber" onclick="submitEvaluation()">Periksa Jawaban Evaluasi</button>
+        `}
+
+        <div id="stage-validation-msg" class="hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" onclick="goToStage(6)">← Kembali</button>
+          <button type="button" class="btn-primary" onclick="goToNextStage()">Lihat Rekap & Unduh PDF →</button>
+        </div>
+      `;
+    }
+
+    function renderStage8() {
+      const level =
+        state.misi7.score >= 80
+          ? "Arsitek Geo-Nusantara (Level Master)"
+          : state.misi7.score >= 60
+          ? "Peneliti Geometri Muda (Level Mahir)"
+          : "Penjelajah Sains Pemula (Level Dasar)";
+
+      const badgesList = [
+        { id: "misi_1", icon: "🧭", title: "Perumus Masalah" },
+        { id: "misi_2", icon: "📐", title: "Pembedah Konsep" },
+        { id: "misi_3", icon: "🔬", title: "Eksperimenter 3D" },
+        { id: "misi_4", icon: "📊", title: "Analis Pola Data" },
+        { id: "misi_5", icon: "🏗️", title: "Insinyur Konservasi" },
+        { id: "misi_7", icon: "🏆", title: "Lulus Evaluasi" }
+      ];
+
+      return `
+        <div class="stage-kicker">Ekspedisi Selesai · ${CONFIG.identitas.sekolah}</div>
+        <h1 class="stage-title">Selamat, ${escapeHtml(state.identitas.nama)}!</h1>
+        <p class="stage-lead">Seluruh misi STEM & Lab Maya Bangun Ruang telah terekam rapi. Unduh laporan lengkapmu dalam format PDF untuk dikumpulkan kepada guru.</p>
+
+        <div class="mascot-bar">
+          ${mascotSVG()}
+          <div>
+            <div class="mascot-speaker">${level}</div>
+            <p class="mascot-text">Total Poin: <strong class="tabular-nums">${state.points}</strong> · Skor Evaluasi: <strong class="tabular-nums">${state.misi7.score}/100</strong> · Percobaan Lab: <strong class="tabular-nums">${state.misi3.records.length} data simulasi</strong>.</p>
+          </div>
+        </div>
+
+        <h2 style="font-size:1.1rem; margin:0 0 10px 0;">Koleksi Lencana Misi</h2>
+        <div class="badge-grid">
+          ${badgesList.map((b) => {
+            const ok = state.badges.includes(b.id) || state.maxUnlockedStage >= 8;
+            return `
+              <div class="badge-card ${ok ? "earned" : ""}">
+                <div style="font-size:1.8rem;">${b.icon}</div>
+                <div style="font-weight:700; margin-top:4px;">${b.title}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${ok ? "Tercapai" : "Belum"}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="surface-panel" style="margin:18px 0;">
+          <h3 style="margin:0 0 8px 0; font-size:1rem;">Pratinjau Grafik Data Simulasi (akan masuk ke PDF)</h3>
+          <canvas id="recap-chart-canvas" width="760" height="260" style="width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--border-hairline);"></canvas>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <button type="button" class="btn-primary" onclick="exportToPDF()" style="font-size:1rem; padding:12px 24px;">
+            📄 Unduh LKPD Lengkap (PDF)
+          </button>
+          <button type="button" class="btn-secondary" onclick="goToStage(3)">
+            🔬 Kembali ke Lab Maya
+          </button>
+        </div>
+
+        <div id="pdf-status-msg" class="hidden" style="margin-top:12px;"></div>
+      `;
+    }
+
+    /* ============================================================================
+       BAGIAN 9: EVENT HANDLERS & INTERAKSI CANVAS
+       ============================================================================ */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function bindInput(id, setter) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", () => {
+        setter(el.value);
+        saveState();
+      });
+      el.addEventListener("change", () => {
+        setter(el.value);
+        saveState();
+      });
+    }
+
+    function bindStageEvents(s) {
+      if (s === 0) {
+        bindInput("inp-nama", (v) => (state.identitas.nama = v));
+        bindInput("inp-kelas", (v) => (state.identitas.kelas = v));
+        bindInput("inp-absen", (v) => (state.identitas.absen = v));
+      } else if (s === 1) {
+        bindInput("m1-bentuk", (v) => (state.misi1.bentukDugaan = v));
+        bindInput("m1-pertanyaan", (v) => (state.misi1.pertanyaan = v));
+        bindInput("m1-dugaan", (v) => (state.misi1.dugaan = v));
+      } else if (s === 3) {
+        bindInput("m3-vb", (v) => (state.misi3.varBebas = v));
+        bindInput("m3-vt", (v) => (state.misi3.varTerikat = v));
+        bindInput("m3-vk", (v) => (state.misi3.varKontrol = v));
+        bindInput("m3-cat", (v) => (state.misi3.catatanLab = v));
+
+        const shapeSel = document.getElementById("lab-shape");
+        if (shapeSel) {
+          shapeSel.addEventListener("change", () => {
+            state.misi3.shape = shapeSel.value;
+            saveState();
+            renderApp();
+          });
+        }
+
+        const chk = document.getElementById("chk-cross");
+        if (chk) {
+          chk.addEventListener("change", () => {
+            state.misi3.showCrossSection = chk.checked;
+            saveState();
+            draw3DLabCanvas(document.getElementById("lab-3d-canvas"));
+          });
+        }
+
+        const updateLabReadout = () => {
+          const calc = computeGeometry(state.misi3.shape, state.misi3.dimR, state.misi3.dimT, state.misi3.dimL);
+          const elR = document.getElementById("val-r");
+          const elT = document.getElementById("val-t");
+          const elL = document.getElementById("val-l");
+          if (elR) elR.textContent = state.misi3.dimR + " cm";
+          if (elT) elT.textContent = state.misi3.dimT + " cm";
+          if (elL) elL.textContent = state.misi3.dimL + " cm";
+          document.getElementById("met-lp").textContent = fmtNum(calc.luasPermukaan) + " cm²";
+          document.getElementById("met-v").textContent = fmtNum(calc.volume) + " cm³";
+          document.getElementById("met-s").textContent = fmtNum(calc.sMiring) + " cm";
+          document.getElementById("met-ef").textContent = fmtNum(calc.rasioEfisiensi) + " cm⁻¹";
+          draw3DLabCanvas(document.getElementById("lab-3d-canvas"));
+        };
+
+        const sldR = document.getElementById("sld-r");
+        const sldT = document.getElementById("sld-t");
+        const sldL = document.getElementById("sld-l");
+        if (sldR) sldR.addEventListener("input", () => { state.misi3.dimR = Number(sldR.value); saveState(); updateLabReadout(); });
+        if (sldT) sldT.addEventListener("input", () => { state.misi3.dimT = Number(sldT.value); saveState(); updateLabReadout(); });
+        if (sldL) sldL.addEventListener("input", () => { state.misi3.dimL = Number(sldL.value); saveState(); updateLabReadout(); });
+
+        const canvas = document.getElementById("lab-3d-canvas");
+        draw3DLabCanvas(canvas);
+        if (canvas) {
+          let dragging = false, lastX = 0, lastY = 0;
+          const startDrag = (x, y) => { dragging = true; lastX = x; lastY = y; };
+          const moveDrag = (x, y) => {
+            if (!dragging) return;
+            state.misi3.rotY += (x - lastX) * 0.012;
+            state.misi3.rotX = Math.max(-1.2, Math.min(1.2, state.misi3.rotX + (y - lastY) * 0.012));
+            lastX = x; lastY = y;
+            draw3DLabCanvas(canvas);
+          };
+          const endDrag = () => { if (dragging) { dragging = false; saveState(); } };
+
+          canvas.addEventListener("pointerdown", (e) => { canvas.setPointerCapture(e.pointerId); startDrag(e.clientX, e.clientY); });
+          canvas.addEventListener("pointermove", (e) => moveDrag(e.clientX, e.clientY));
+          canvas.addEventListener("pointerup", endDrag);
+          canvas.addEventListener("pointercancel", endDrag);
+        }
+      } else if (s === 4) {
+        bindInput("m4-pola", (v) => (state.misi4.polaInterpretasi = v));
+        drawDataChartCanvas(document.getElementById("data-chart-canvas"));
+      } else if (s === 5) {
+        bindInput("m5-alasan", (v) => (state.misi5.alasanDesain = v));
+        bindInput("m5-pred", (v) => (state.misi5.prediksiManfaat = v));
+
+        const sel = document.getElementById("m5-type");
+        if (sel) sel.addEventListener("change", () => { state.misi5.designType = sel.value; saveState(); renderApp(); });
+
+        const updateDesign = () => {
+          const calc = computeDesignSolution(state.misi5);
+          const vr = document.getElementById("m5-vr");
+          const vt1 = document.getElementById("m5-vt1");
+          const vt2 = document.getElementById("m5-vt2");
+          const vl = document.getElementById("m5-vl");
+          if (vr) vr.textContent = state.misi5.r + " cm";
+          if (vt1) vt1.textContent = state.misi5.t1 + " cm";
+          if (vt2) vt2.textContent = state.misi5.t2 + " cm";
+          if (vl) vl.textContent = state.misi5.l + " cm";
+          document.getElementById("m5-vol").textContent = fmtNum(calc.volume) + " cm³";
+          document.getElementById("m5-luas").textContent = fmtNum(calc.luasBahan) + " cm²";
+          const stBox = document.getElementById("m5-status");
+          stBox.className = "alert-box " + (calc.meetsTarget ? "alert-ok" : "alert-warn");
+          stBox.innerHTML = `<span>${calc.meetsTarget ? "✅" : "⚠️"}</span><span>Efisiensi bahan: <strong class="tabular-nums">${fmtNum(calc.bahanPerLiter)} cm²/Liter</strong></span>`;
+          drawDesignPreviewCanvas(document.getElementById("design-canvas"), state.misi5, calc);
+        };
+
+        ["m5-r", "m5-t1", "m5-t2", "m5-l"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("input", () => {
+            const prop = id.replace("m5-", "");
+            state.misi5[prop] = Number(el.value);
+            saveState();
+            updateDesign();
+          });
+        });
+        drawDesignPreviewCanvas(document.getElementById("design-canvas"), state.misi5, computeDesignSolution(state.misi5));
+      } else if (s === 6) {
+        bindInput("m6-status", (v) => (state.misi6.statusHipotesis = v));
+        bindInput("m6-kes", (v) => (state.misi6.kesimpulan = v));
+        bindInput("m6-hari", (v) => (state.misi6.kaitanSehariHari = v));
+        bindInput("m6-ref", (v) => (state.misi6.refleksiDiri = v));
+      } else if (s === 8) {
+        drawDataChartCanvas(document.getElementById("recap-chart-canvas"));
+      }
+    }
+
+    /* Aksi Global Tahap 2, 3, 4, 7 */
+    function selectConceptTab(id) {
+      playChime("click");
+      state.misi2.activeTab = id;
+      saveState();
+      renderApp();
+    }
+
+    function answerConceptQuiz(qId, optIdx) {
+      const q = CONFIG.kuisKonsep.find((x) => x.id === qId);
+      state.misi2.kuisJawab[qId] = optIdx;
+      const ok = optIdx === q.benar;
+      state.misi2.kuisBenar[qId] = ok;
+      playChime(ok ? "success" : "warn");
+      saveState();
+      renderApp();
+    }
+
+    function moveOrderItem(idx, dir) {
+      const arr = state.misi2.urutanId;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = tmp;
+      state.misi2.urutanChecked = false;
+      playChime("click");
+      saveState();
+      renderApp();
+    }
+
+    function checkOrderChallenge() {
+      const arr = state.misi2.urutanId;
+      const ok = arr[0] === "kerucut" && arr[1] === "bola" && arr[2] === "tabung";
+      state.misi2.urutanChecked = true;
+      state.misi2.urutanBenar = ok;
+      playChime(ok ? "success" : "warn");
+      saveState();
+      renderApp();
+    }
+
+    function recordLabExperiment() {
+      const m3 = state.misi3;
+      const calc = computeGeometry(m3.shape, m3.dimR, m3.dimT, m3.dimL);
+      m3.records.push({
+        shape: m3.shape,
+        shapeLabel: CONFIG.shapesCatalog[m3.shape].nama,
+        r: m3.dimR,
+        t: m3.shape === "kubus" || m3.shape === "bola" ? "-" : m3.dimT,
+        l: m3.shape === "balok" || m3.shape === "prisma" ? m3.dimL : null,
+        sMiring: calc.sMiring,
+        luasPermukaan: calc.luasPermukaan,
+        volume: calc.volume,
+        rasioEfisiensi: calc.rasioEfisiensi
+      });
+      playChime("success");
+      saveState();
+      renderApp();
+    }
+
+    function deleteLabRecord(idx) {
+      state.misi3.records.splice(idx, 1);
+      playChime("click");
+      saveState();
+      renderApp();
+    }
+
+    function setChartMetric(metric) {
+      playChime("click");
+      state.misi4.metricChart = metric;
+      saveState();
+      renderApp();
+    }
+
+    function selectEvalOption(qId, optIdx) {
+      if (state.misi7.submitted) return;
+      playChime("click");
+      state.misi7.answers[qId] = optIdx;
+      saveState();
+      renderApp();
+    }
+
+    function submitEvaluation() {
+      const unanswered = CONFIG.evaluasiSoal.filter((q) => state.misi7.answers[q.id] === undefined);
+      if (unanswered.length > 0) {
+        playChime("warn");
+        const errBox = document.getElementById("stage-validation-msg");
+        errBox.className = "alert-box alert-err";
+        errBox.innerHTML = `<strong>Perhatian:</strong> <span>Masih ada ${unanswered.length} soal yang belum kamu pilih jawabannya.</span>`;
+        errBox.classList.remove("hidden");
+        return;
+      }
+      let correctCount = 0;
+      CONFIG.evaluasiSoal.forEach((q) => {
+        if (state.misi7.answers[q.id] === q.benar) correctCount++;
+      });
+      state.misi7.score = Math.round((correctCount / CONFIG.evaluasiSoal.length) * 100);
+      state.misi7.submitted = true;
+      awardBadge("misi_7", Math.max(20, Math.round(state.misi7.score / 2)));
+      playChime("success");
+      launchConfetti();
+      saveState();
+      renderApp();
+    }
+
+    /* ============================================================================
+       BAGIAN 10: EKSPOR PDF DENGAN JSPDF + AUTOTABLE
+       ============================================================================ */
+    function exportToPDF() {
+      const statusBox = document.getElementById("pdf-status-msg");
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        statusBox.className = "alert-box alert-warn";
+        statusBox.innerHTML = "<span>⚠️</span><span>Library jsPDF sedang dimuat atau perangkat sedang offline tanpa cache CDN. Pastikan koneksi internet aktif saat mengunduh PDF.</span>";
+        statusBox.classList.remove("hidden");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      const margin = 15;
+      const contentW = pageW - margin * 2;
+      let y = 18;
+
+      function ensureSpace(needed) {
+        if (y + needed > pageH - 18) {
+          doc.addPage();
+          y = 18;
+        }
+      }
+
+      function addHeading(text) {
+        ensureSpace(14);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(4, 120, 87);
+        doc.text(text, margin, y);
+        y += 2;
+        doc.setDrawColor(212, 228, 218);
+        doc.line(margin, y, pageW - margin, y);
+        y += 6;
+      }
+
+      function addLabeledText(label, val) {
+        const cleanVal = String(val || "-").replace(/[^\x20-\x7E\xA0-\xFF\n]/g, " ");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.setTextColor(15, 23, 42);
+        const linesLabel = doc.splitTextToSize(label, contentW);
+        ensureSpace(linesLabel.length * 5 + 8);
+        doc.text(linesLabel, margin, y);
+        y += linesLabel.length * 4.5 + 1;
+
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(51, 65, 85);
+        const linesVal = doc.splitTextToSize(cleanVal, contentW);
+        linesVal.forEach((line) => {
+          ensureSpace(6);
+          doc.text(line, margin, y);
+          y += 4.8;
+        });
+        y += 3;
+      }
+
+      // Header Dokumen
+      doc.setFillColor(4, 120, 87);
+      doc.rect(0, 0, pageW, 28, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("LAPORAN EKSPEDISI STEM & LAB MAYA", margin, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(`${CONFIG.identitas.sekolah} | ${CONFIG.identitas.mapel} (${CONFIG.identitas.kelasFase}) | ${CONFIG.identitas.topik}`, margin, 20);
+      y = 36;
+
+      // Identitas & Skor
+      addHeading("1. Identitas Siswa & Pencapaian");
+      const metaRows = [
+        ["Nama Siswa", state.identitas.nama, "Kelas / Absen", `${state.identitas.kelas} / No. ${state.identitas.absen}`],
+        ["Tanggal Pengerjaan", state.identitas.tanggal, "Tanggal Cetak PDF", new Date().toLocaleDateString("id-ID")],
+        ["Skor Evaluasi", `${state.misi7.score} / 100`, "Total Poin & Lencana", `${state.points} poin (${state.badges.length} lencana)`]
+      ];
+      doc.autoTable({
+        startY: y,
+        body: metaRows,
+        theme: "grid",
+        styles: { fontSize: 9.5, cellPadding: 2.5 },
+        columnStyles: { 0: { fontStyle: "bold", fillColor: [240, 247, 243] }, 2: { fontStyle: "bold", fillColor: [240, 247, 243] } },
+        margin: { left: margin, right: margin }
+      });
+      y = doc.lastAutoTable.finalY + 8;
+
+      // Tujuan Pembelajaran
+      addHeading("2. Tujuan Pembelajaran");
+      CONFIG.tujuanPembelajaran.forEach((tp, idx) => {
+        addLabeledText(`TP ${idx + 1}:`, tp);
+      });
+
+      // Jawaban Tahap 1 - 3
+      addHeading("3. Misi 1 & 3 — Masalah, Hipotesis, dan Variabel Lab");
+      addLabeledText("Bentuk Dugaan Awal:", state.misi1.bentukDugaan.toUpperCase());
+      addLabeledText("Pertanyaan Penyelidikan:", state.misi1.pertanyaan);
+      addLabeledText("Hipotesis Awal:", state.misi1.dugaan);
+      addLabeledText("Variabel Bebas:", state.misi3.varBebas);
+      addLabeledText("Variabel Terikat:", state.misi3.varTerikat);
+      addLabeledText("Variabel Kontrol:", state.misi3.varKontrol);
+
+      // Tabel Data Simulasi
+      addHeading("4. Tabel Data Simulasi Lab Maya (Data Simulasi)");
+      const tableBody = state.misi3.records.map((rec, idx) => [
+        String(idx + 1),
+        rec.shapeLabel,
+        `r/s=${rec.r}, t=${rec.t}${rec.l ? ", l=" + rec.l : ""}`,
+        fmtNum(rec.sMiring) + " cm",
+        fmtNum(rec.luasPermukaan) + " cm2",
+        fmtNum(rec.volume) + " cm3",
+        fmtNum(rec.rasioEfisiensi) + " cm-1"
+      ]);
+      doc.autoTable({
+        startY: y,
+        head: [["No", "Bangun Ruang", "Dimensi (cm)", "Unsur Miring", "Luas Permukaan", "Volume", "Rasio Lp/V"]],
+        body: tableBody,
+        theme: "striped",
+        headStyles: { fillColor: [4, 120, 87], fontSize: 8.5 },
+        styles: { fontSize: 8.5, cellPadding: 2.2 },
+        margin: { left: margin, right: margin }
+      });
+      y = doc.lastAutoTable.finalY + 8;
+
+      // Grafik Canvas
+      const chartCanvas = document.getElementById("recap-chart-canvas");
+      if (chartCanvas) {
+        ensureSpace(64);
+        addHeading("5. Grafik Hasil Olah Data Simulasi & Interpretasi");
+        const imgData = chartCanvas.toDataURL("image/png");
+        doc.addImage(imgData, "PNG", margin, y, contentW, 52);
+        y += 56;
+      }
+      addLabeledText("Interpretasi Pola Data (Misi 4):", state.misi4.polaInterpretasi);
+
+      // Rancangan Solusi Misi 5 & Kesimpulan Misi 6
+      const calc5 = computeDesignSolution(state.misi5);
+      addHeading("6. Rancangan Solusi Rekayasa (Misi 5) & Simpulan (Misi 6)");
+      addLabeledText(
+        "Model Tangki Pilihan:",
+        `${calc5.nama} | r/p=${state.misi5.r} cm, t1=${state.misi5.t1} cm | Volume = ${fmtNum(calc5.volume)} cm3 (${fmtNum(calc5.liter)} L) | Luas Bahan = ${fmtNum(calc5.luasBahan)} cm2`
+      );
+      addLabeledText("Alasan Desain:", state.misi5.alasanDesain);
+      addLabeledText("Prediksi Manfaat:", state.misi5.prediksiManfaat);
+      addLabeledText("Status Hipotesis & Kesimpulan:", `[${state.misi6.statusHipotesis}] ${state.misi6.kesimpulan}`);
+      addLabeledText("Kaitan Sehari-hari:", state.misi6.kaitanSehariHari);
+      addLabeledText("Refleksi Diri:", state.misi6.refleksiDiri);
+
+      const safeName = (state.identitas.nama || "Siswa").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const filename = `LKPD_${CONFIG.identitas.topikSingkat}_${safeName}.pdf`;
+      doc.save(filename);
+
+      statusBox.className = "alert-box alert-ok";
+      statusBox.innerHTML = `<span>✅</span><span>File <strong>${filename}</strong> berhasil dibuat dan diunduh!</span>`;
+      statusBox.classList.remove("hidden");
+    }
+
+    /* ============================================================================
+       BAGIAN 11: KONTROL GLOBAL (FONT, SUARA, RESET, RUJUKAN, UNDUH HTML GURU)
+       ============================================================================ */
+    document.getElementById("btn-font").addEventListener("click", () => {
+      const order = ["normal", "large", "xlarge"];
+      const next = order[(order.indexOf(state.fontSize) + 1) % order.length];
+      state.fontSize = next;
+      playChime("click");
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) playChime("click");
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      showModal(
+        "Mulai Ulang Ekspedisi?",
+        "<p style='margin:0;'>Seluruh jawaban, data simulasi, dan poin yang tersimpan akan dihapus agar kamu dapat memulai dari awal. Lanjutkan?</p>",
+        [
+          { label: "Batal", className: "btn-secondary" },
+          {
+            label: "Ya, Mulai Ulang",
+            className: "btn-amber",
+            onClick: () => {
+              state = createDefaultState();
+              saveState();
+              renderApp();
+            }
+          }
+        ]
+      );
+    });
+
+    document.getElementById("btn-sources").addEventListener("click", () => {
+      const rujukanHtml = CONFIG.sumberRujukan.map((r) => `<li style="margin-bottom:6px;">${r}</li>`).join("");
+      const asumsiHtml = CONFIG.asumsiSimulasi.map((a) => `<li style="margin-bottom:4px;">${a}</li>`).join("");
+      showModal(
+        "Fakta Sains, Asumsi & Sumber Rujukan",
+        `
+          <p style="margin:0 0 8px 0;"><strong>Asumsi Model Lab Maya:</strong></p>
+          <ul style="padding-left:18px; margin:0 0 12px 0;">${asumsiHtml}</ul>
+          <p style="margin:0 0 8px 0;"><strong>Sumber Rujukan Resmi:</strong></p>
+          <ul style="padding-left:18px; margin:0;">${rujukanHtml}</ul>
+        `,
+        [{ label: "Tutup", className: "btn-primary" }]
+      );
+    });
+
+    document.getElementById("btn-download-html").addEventListener("click", async () => {
+      let fullHtml = "";
+      try {
+        if (window.location.protocol.startsWith("http")) {
+          const res = await fetch(window.location.href);
+          if (res.ok) fullHtml = await res.text();
+        }
+      } catch (e) {}
+      if (!fullHtml) {
+        const clone = document.documentElement.cloneNode(true);
+        const st = clone.querySelector("#stage-container");
+        const sp = clone.querySelector("#stepper-list");
+        if (st) st.innerHTML = "";
+        if (sp) sp.innerHTML = "";
+        fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      }
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "LKPD_Bangun_Ruang_SMPN4_Jember.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Inisialisasi Aplikasi
+    window.addEventListener("DOMContentLoaded", () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Ekspedisi Geo-Nusantara: Lab Maya Bangun Ruang SMPN 4 Jember",
+  "description": "Media pembelajaran interaktif STEM dan Lab Maya 3D Bangun Ruang Sisi Datar dan Sisi Lengkung untuk Matematika SMP Kelas IX Fase D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
