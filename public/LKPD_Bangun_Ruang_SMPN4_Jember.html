@@ -1136,7 +1136,7 @@
       const tglStr = today.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
       return {
         currentStage: 0,
-        maxUnlockedStage: 0,
+        maxUnlockedStage: 8,
         fontSize: "normal",
         soundEnabled: true,
         points: 0,
@@ -1210,9 +1210,10 @@
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         const def = createDefaultState();
-        return {
+        const loaded = {
           ...def,
           ...parsed,
+          maxUnlockedStage: 8,
           identitas: { ...def.identitas, ...(parsed.identitas || {}) },
           misi1: { ...def.misi1, ...(parsed.misi1 || {}) },
           misi2: { ...def.misi2, ...(parsed.misi2 || {}) },
@@ -1222,9 +1223,26 @@
           misi6: { ...def.misi6, ...(parsed.misi6 || {}) },
           misi7: { ...def.misi7, ...(parsed.misi7 || {}) }
         };
+        loaded.points = computePointsFromState(loaded);
+        return loaded;
       } catch (e) {
         return createDefaultState();
       }
+    }
+
+    const STAGE_POINTS = { 0: 5, 1: 10, 2: 15, 3: 15, 4: 10, 5: 15, 6: 10, 7: 20 };
+
+    function computePointsFromState(st) {
+      let total = 0;
+      for (let i = 0; i <= 6; i++) {
+        if ((st.badges || []).includes("misi_" + i)) total += STAGE_POINTS[i];
+      }
+      if ((st.badges || []).includes("misi_7")) {
+        total += st.misi7 && st.misi7.submitted
+          ? Math.round((Number(st.misi7.score || 0) / 100) * STAGE_POINTS[7])
+          : STAGE_POINTS[7];
+      }
+      return Math.min(100, total);
     }
 
     function saveState() {
@@ -2060,11 +2078,11 @@
       return null;
     }
 
-    function awardBadge(badgeId, pointsToAdd) {
+    function awardBadge(badgeId) {
       if (!state.badges.includes(badgeId)) {
         state.badges.push(badgeId);
-        state.points += pointsToAdd;
       }
+      state.points = computePointsFromState(state);
     }
 
     function goToNextStage() {
@@ -2080,7 +2098,7 @@
         }
         return;
       }
-      awardBadge("misi_" + state.currentStage, 20);
+      awardBadge("misi_" + state.currentStage);
       playChime("success");
       if (state.currentStage < 8) {
         state.currentStage += 1;
@@ -2095,9 +2113,10 @@
     }
 
     function goToStage(idx) {
-      if (idx <= state.maxUnlockedStage) {
+      if (idx >= 0 && idx <= 8) {
         playChime("click");
         state.currentStage = idx;
+        if (idx === 8) launchConfetti();
         saveState();
         renderApp();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2111,13 +2130,11 @@
       const list = document.getElementById("stepper-list");
       list.innerHTML = STAGES.map((st) => {
         const isActive = state.currentStage === st.id;
-        const isDone = st.id < state.maxUnlockedStage || state.badges.includes("misi_" + st.id);
-        const isLocked = st.id > state.maxUnlockedStage;
+        const isDone = state.badges.includes("misi_" + st.id);
         return `
           <button
             type="button"
             class="step-btn ${isActive ? "active" : ""} ${isDone ? "done" : ""}"
-            ${isLocked ? "disabled" : ""}
             onclick="goToStage(${st.id})"
             aria-current="${isActive ? "step" : "false"}">
             <span class="step-num">${isDone && !isActive ? "✓ " : ""}Tahap ${st.id}</span>
@@ -2130,8 +2147,8 @@
       const pct = Math.min(100, Math.round((completedCount / 8) * 100));
       document.getElementById("top-progress-fill").style.width = pct + "%";
       document.getElementById("top-progress-text").textContent = `${Math.min(8, completedCount)} / 8 Misi`;
-      const stars = Math.floor(state.points / 35);
-      document.getElementById("meta-score").textContent = `Poin: ${state.points} · ★ ${stars}`;
+      const stars = Math.floor(state.points / 20);
+      document.getElementById("meta-score").textContent = `Poin: ${state.points} / 100 · ★ ${stars}`;
     }
 
     function renderApp() {
@@ -2219,7 +2236,7 @@
             </ul>
             <div class="alert-box alert-info" style="margin-top:0;">
               <span>ℹ️</span>
-              <span><strong>Alokasi Waktu:</strong> ${CONFIG.identitas.durasi}. Kamu dapat berpindah tahap setelah mengisi bagian wajib pada tiap misi.</span>
+              <span><strong>Alokasi Waktu:</strong> ${CONFIG.identitas.durasi}. Seluruh tahapan pada <strong>Peta Misi</strong> di atas sudah terbuka agar kamu bebas meninjau semua fitur; lengkapi isian tiap misi untuk memperoleh poin & lencana.</span>
             </div>
           </div>
         </div>
@@ -2738,7 +2755,7 @@
 
         <div class="surface-panel" style="margin-bottom:18px;">
           <div style="font-size:0.85rem; color:var(--text-muted);">Dugaan Awal Kamu (Misi 1):</div>
-          <div style="font-weight:600; margin-top:4px;">"${escapeHtml(state.misi1.dugaan)}"</div>
+          <div style="font-weight:600; margin-top:4px;">"${escapeHtml(state.misi1.dugaan || "Belum diisi di Misi 1")}"</div>
         </div>
 
         <div class="field-group">
@@ -2845,21 +2862,21 @@
 
       return `
         <div class="stage-kicker">Ekspedisi Selesai · ${CONFIG.identitas.sekolah}</div>
-        <h1 class="stage-title">Selamat, ${escapeHtml(state.identitas.nama)}!</h1>
+        <h1 class="stage-title">Selamat, ${escapeHtml(state.identitas.nama || "Penjelajah Muda")}!</h1>
         <p class="stage-lead">Seluruh misi STEM & Lab Maya Bangun Ruang telah terekam rapi. Unduh laporan lengkapmu dalam format PDF untuk dikumpulkan kepada guru.</p>
 
         <div class="mascot-bar">
           ${mascotSVG()}
           <div>
             <div class="mascot-speaker">${level}</div>
-            <p class="mascot-text">Total Poin: <strong class="tabular-nums">${state.points}</strong> · Skor Evaluasi: <strong class="tabular-nums">${state.misi7.score}/100</strong> · Percobaan Lab: <strong class="tabular-nums">${state.misi3.records.length} data simulasi</strong>.</p>
+            <p class="mascot-text">Total Poin: <strong class="tabular-nums">${state.points}/100</strong> · Skor Evaluasi: <strong class="tabular-nums">${state.misi7.score}/100</strong> · Percobaan Lab: <strong class="tabular-nums">${state.misi3.records.length} data simulasi</strong>.</p>
           </div>
         </div>
 
         <h2 style="font-size:1.1rem; margin:0 0 10px 0;">Koleksi Lencana Misi</h2>
         <div class="badge-grid">
           ${badgesList.map((b) => {
-            const ok = state.badges.includes(b.id) || state.maxUnlockedStage >= 8;
+            const ok = state.badges.includes(b.id);
             return `
               <div class="badge-card ${ok ? "earned" : ""}">
                 <div style="font-size:1.8rem;">${b.icon}</div>
@@ -3215,7 +3232,7 @@
       });
       state.misi7.score = Math.round((correctCount / CONFIG.evaluasiSoal.length) * 100);
       state.misi7.submitted = true;
-      awardBadge("misi_7", Math.max(20, Math.round(state.misi7.score / 2)));
+      awardBadge("misi_7");
       playChime("success");
       launchConfetti();
       saveState();
@@ -3311,9 +3328,9 @@
       // Identitas & Skor
       addHeading("1. Identitas Siswa & Pencapaian");
       const metaRows = [
-        ["Nama Siswa", state.identitas.nama, "Kelas / Absen", `${state.identitas.kelas} / No. ${state.identitas.absen}`],
+        ["Nama Siswa", state.identitas.nama || "-", "Kelas / Absen", `${state.identitas.kelas} / No. ${state.identitas.absen || "-"}`],
         ["Tanggal Pengerjaan", state.identitas.tanggal, "Tanggal Cetak PDF", new Date().toLocaleDateString("id-ID")],
-        ["Skor Evaluasi", `${state.misi7.score} / 100`, "Total Poin & Lencana", `${state.points} poin (${state.badges.length} lencana)`]
+        ["Skor Evaluasi", `${state.misi7.score} / 100`, "Total Poin & Lencana", `${state.points} / 100 poin (${state.badges.length} lencana)`]
       ];
       doc.autoTable({
         startY: y,
@@ -3342,15 +3359,17 @@
 
       // Tabel Data Simulasi
       addHeading("4. Tabel Data Simulasi Lab Maya (Data Simulasi)");
-      const tableBody = state.misi3.records.map((rec, idx) => [
-        String(idx + 1),
-        rec.shapeLabel,
-        `${rec.shape === "kubus" ? `s=${rec.r}` : `s/p/a=${rec.r}, t=${rec.t}`}${rec.l ? ", l/b=" + rec.l : ""}`,
-        fmtNum(rec.sMiring) + " cm",
-        fmtNum(rec.luasPermukaan) + " cm2",
-        fmtNum(rec.volume) + " cm3",
-        fmtNum(rec.rasioEfisiensi) + " cm-1"
-      ]);
+      const tableBody = state.misi3.records.length
+        ? state.misi3.records.map((rec, idx) => [
+            String(idx + 1),
+            rec.shapeLabel,
+            `${rec.shape === "kubus" ? `s=${rec.r}` : `s/p/a=${rec.r}, t=${rec.t}`}${rec.l ? ", l/b=" + rec.l : ""}`,
+            fmtNum(rec.sMiring) + " cm",
+            fmtNum(rec.luasPermukaan) + " cm2",
+            fmtNum(rec.volume) + " cm3",
+            fmtNum(rec.rasioEfisiensi) + " cm-1"
+          ])
+        : [["-", "Belum ada data simulasi terekam", "-", "-", "-", "-", "-"]];
       doc.autoTable({
         startY: y,
         head: [["No", "Bangun Ruang", "Dimensi (cm)", "Unsur Miring", "Luas Permukaan", "Volume", "Rasio Lp/V"]],
