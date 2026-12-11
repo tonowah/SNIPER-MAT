@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solusi Math SNIPER: Lab Maya Bangun Ruang Sisi Datar — SMPN 4 Jember</title>
+  <link rel="icon" type="image/png" href="/assets/aistudio/27683205smp-removebg-preview-500x500_f8460a06.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -816,17 +817,14 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-title">
-        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-          <defs>
-            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1D4ED8" />
-              <stop offset="100%" stop-color="#0284C7" />
-            </linearGradient>
-          </defs>
-          <polygon points="16,3 28,10 16,17 4,10" fill="#60A5FA" stroke="#FFFFFF" stroke-width="1.4" />
-          <polygon points="4,10 16,17 16,30 4,23" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4" />
-          <polygon points="28,10 16,17 16,30 28,23" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.4" />
-        </svg>
+        <img
+          id="school-logo-img"
+          src="/assets/aistudio/27683205smp-removebg-preview-500x500_f8460a06.png"
+          alt="Logo SMP Negeri 4 Jember"
+          width="32"
+          height="32"
+          style="width:32px; height:32px; object-fit:contain; flex-shrink:0;"
+        />
         <span>Solusi Math SNIPER</span>
       </div>
 
@@ -2166,8 +2164,19 @@
         .join("");
 
       return `
-        <div class="stage-kicker">${CONFIG.identitas.sekolah} · ${CONFIG.identitas.mapel} · ${CONFIG.identitas.kelasFase}</div>
-        <h1 class="stage-title">Selamat Datang di Solusi Math SNIPER</h1>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+          <img
+            src="/assets/aistudio/27683205smp-removebg-preview-500x500_f8460a06.png"
+            alt="Logo SMP Negeri 4 Jember"
+            width="60"
+            height="60"
+            style="width:60px; height:60px; object-fit:contain; flex-shrink:0;"
+          />
+          <div>
+            <div class="stage-kicker">${CONFIG.identitas.sekolah} · ${CONFIG.identitas.mapel} · ${CONFIG.identitas.kelasFase}</div>
+            <h1 class="stage-title" style="margin-bottom:0;">Selamat Datang di Solusi Math SNIPER</h1>
+          </div>
+        </div>
         <p class="stage-lead">${CONFIG.identitas.misiBesar}</p>
 
         <div class="mascot-bar">
@@ -3276,13 +3285,27 @@
       // Header Dokumen
       doc.setFillColor(29, 78, 216);
       doc.rect(0, 0, pageW, 28, "F");
+      let headerTextX = margin;
+      try {
+        const logoEl = document.getElementById("school-logo-img");
+        if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+          const lc = document.createElement("canvas");
+          lc.width = 160;
+          lc.height = 160;
+          const lctx = lc.getContext("2d");
+          lctx.drawImage(logoEl, 0, 0, 160, 160);
+          const logoData = lc.toDataURL("image/png");
+          doc.addImage(logoData, "PNG", margin, 4, 20, 20);
+          headerTextX = margin + 24;
+        }
+      } catch (e) {}
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(15);
-      doc.text("LAPORAN SOLUSI MATH SNIPER & LAB MAYA", margin, 12);
+      doc.text("LAPORAN SOLUSI MATH SNIPER & LAB MAYA", headerTextX, 12);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
-      doc.text(`${CONFIG.identitas.sekolah} | ${CONFIG.identitas.mapel} (${CONFIG.identitas.kelasFase}) | ${CONFIG.identitas.topik}`, margin, 20);
+      doc.text(`${CONFIG.identitas.sekolah} | ${CONFIG.identitas.mapel} (${CONFIG.identitas.kelasFase}) | ${CONFIG.identitas.topik}`, headerTextX, 20);
       y = 36;
 
       // Identitas & Skor
